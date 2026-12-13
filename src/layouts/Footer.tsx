@@ -56,9 +56,9 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-white">Company</p>
+            <p className="text-sm font-semibold text-white">Explore</p>
             <ul className="mt-4 space-y-3">
-              {footerLinks.company.map((l) => (
+              {footerLinks.explore.map((l) => (
                 <li key={l.href}>
                   <Link to={l.href} className="text-sm text-[var(--color-muted)] hover:text-cyan-300">
                     {l.label}

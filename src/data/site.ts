@@ -4,7 +4,7 @@ export const site = {
   name: 'BIGCREATER65',
   tagline: 'Digital Innovation | Software | Growth',
   description:
-    'BIGCREATER65 is a software development and digital marketing company based in Jaipur, Rajasthan, helping businesses across India and internationally build custom software, modern websites and stronger online visibility.',
+    'BIGCREATER65 is a freelance software developer and digital marketer based in Jaipur, Rajasthan, helping businesses across India and internationally build custom software, modern websites and stronger online visibility.',
   url: 'https://abhishek-sain.github.io/bigcreater65',
   whatsappNumber: '916367845520',
   whatsappDefaultMessage:
@@ -38,8 +38,8 @@ export const nav = [
 ]
 
 export const footerLinks = {
-  company: [
-    { label: 'About Us', href: '/about/' },
+  explore: [
+    { label: 'About Me', href: '/about/' },
     { label: 'Services', href: '/services/' },
     { label: 'Portfolio', href: '/portfolio/' },
     { label: 'Blog', href: '/blog/' },
