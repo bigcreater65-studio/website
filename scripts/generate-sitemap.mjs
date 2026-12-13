@@ -5,7 +5,7 @@ import { services } from '../src/data/services.ts'
 import { blogPosts } from '../src/data/blog.ts'
 import { projects } from '../src/data/projects.ts'
 
-const SITE_URL = 'https://abhishek-sain.github.io/bigcreater65'
+const SITE_URL = 'https://bigcreater65-studio.github.io/website'
 
 const staticRoutes = [
   { path: '/', priority: '1.0' },

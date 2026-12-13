@@ -5,7 +5,7 @@ export const site = {
   tagline: 'Digital Innovation | Software | Growth',
   description:
     'BIGCREATER65 is a freelance software developer and digital marketer based in Jaipur, Rajasthan, helping businesses across India and internationally build custom software, modern websites and stronger online visibility.',
-  url: 'https://abhishek-sain.github.io/bigcreater65',
+  url: 'https://bigcreater65-studio.github.io/website',
   whatsappNumber: '916367845520',
   whatsappDefaultMessage:
     'Hello BIGCREATER65, I visited your website and would like to discuss your software development or digital marketing requirements.',

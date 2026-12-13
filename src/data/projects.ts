@@ -34,7 +34,7 @@ export const projects: Project[] = [
     description:
       'NOVA STORE is a concept e-commerce storefront built to demonstrate what a modern, conversion-focused online store can feel like — searchable and filterable products, a detailed product view with a working add-to-cart flow, a persistent wishlist, and a demo checkout that ends in an order confirmation screen.',
     technology: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    liveUrl: 'https://abhishek-sain.github.io/bigcreater65-demo-ecommerce/',
+    liveUrl: 'https://bigcreater65-studio.github.io/ecommerce-store/',
     image: 'images/projects/ecommerce-store.webp',
     mobileImage: 'images/projects/ecommerce-store-mobile.webp',
     problem: 'Many retail businesses need an online store that feels fast and premium, not a generic template that looks like every other storefront.',
@@ -58,7 +58,7 @@ export const projects: Project[] = [
     description:
       'THE URBAN PLATE is a concept restaurant website built around the things that actually matter for a restaurant online: a menu people can browse by category, a gallery that sets the mood, and a reservation form with real validation — including rejecting past dates.',
     technology: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    liveUrl: 'https://abhishek-sain.github.io/bigcreater65-demo-restaurant/',
+    liveUrl: 'https://bigcreater65-studio.github.io/restaurant-website/',
     image: 'images/projects/restaurant-website.webp',
     mobileImage: 'images/projects/restaurant-website-mobile.webp',
     problem: 'Restaurants often have a website that’s little more than a static menu PDF, with no real way for a visitor to take the next step.',
@@ -81,7 +81,7 @@ export const projects: Project[] = [
     description:
       'ESTATE PRIME is a concept real estate platform demonstrating a searchable, filterable property listings experience — by city, property type, and price range — plus a property detail view and a working inquiry form.',
     technology: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    liveUrl: 'https://abhishek-sain.github.io/bigcreater65-demo-real-estate/',
+    liveUrl: 'https://bigcreater65-studio.github.io/real-estate-platform/',
     image: 'images/projects/real-estate-platform.webp',
     mobileImage: 'images/projects/real-estate-platform-mobile.webp',
     problem: 'Real estate businesses need visitors to narrow down listings quickly — a simple list of properties with no search or filtering just frustrates buyers.',
@@ -104,7 +104,7 @@ export const projects: Project[] = [
     description:
       'FLOWCRM is a concept CRM and business management dashboard — the kind of internal tool we build for businesses managing leads, contacts, and day-to-day operations. It includes a full dashboard with KPIs and a chart, add/edit/delete on leads and contacts, a kanban-style sales pipeline, task management, and an activity log, all persisted in the browser.',
     technology: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    liveUrl: 'https://abhishek-sain.github.io/bigcreater65-demo-crm/',
+    liveUrl: 'https://bigcreater65-studio.github.io/crm-saas/',
     image: 'images/projects/crm-saas.webp',
     mobileImage: 'images/projects/crm-saas-mobile.webp',
     problem: 'Growing businesses often manage leads and tasks across spreadsheets and chat threads, losing visibility into what’s actually happening in their sales process.',
@@ -128,7 +128,7 @@ export const projects: Project[] = [
     description:
       'LEARNHUB is a concept learning management platform — a browsable course catalog across design, development, business, and marketing, with a working enrollment flow and a lesson-by-lesson progress tracker saved to a personal "My Learning" dashboard.',
     technology: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    liveUrl: 'https://abhishek-sain.github.io/bigcreater65-demo-learning/',
+    liveUrl: 'https://bigcreater65-studio.github.io/learning-platform/',
     image: 'images/projects/learning-platform.webp',
     mobileImage: 'images/projects/learning-platform-mobile.webp',
     problem: 'Education and coaching businesses need more than a static course list — students expect to track their own progress and pick up where they left off.',
@@ -152,7 +152,7 @@ export const projects: Project[] = [
     description:
       'MEDICARE PLUS is a concept clinic website showing how a healthcare provider can present services and doctors clearly, while giving visitors a straightforward, validated way to request an appointment — without collecting or storing any real medical information.',
     technology: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    liveUrl: 'https://abhishek-sain.github.io/bigcreater65-demo-healthcare/',
+    liveUrl: 'https://bigcreater65-studio.github.io/healthcare-website/',
     image: 'images/projects/healthcare-website.webp',
     mobileImage: 'images/projects/healthcare-website-mobile.webp',
     problem: 'Clinics need a website that builds trust quickly — clear services, real doctor profiles, and an easy way to request an appointment — without the complexity (or liability) of handling real patient data online.',
