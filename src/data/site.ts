@@ -9,7 +9,7 @@ export const site = {
   whatsappNumber: '916367845520',
   whatsappDefaultMessage:
     'Hello BIGCREATER65, I visited your website and would like to discuss your software development or digital marketing requirements.',
-  email: 'abhisheksainsain91@gmail.com',
+  email: 'bigcreater65@gmail.com',
   phone: '+91 6367845520',
   phoneHref: 'tel:+916367845520',
   instagram: 'https://www.instagram.com/bigcreater65/',
