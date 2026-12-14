@@ -2,6 +2,7 @@ export type Service = {
   slug: string
   category: 'Software Development' | 'Digital Marketing'
   icon: string // lucide-react icon name
+  image: string // path relative to public/
   title: string
   shortDescription: string
   metaDescription: string
@@ -20,6 +21,7 @@ export const services: Service[] = [
     slug: 'custom-software-development',
     category: 'Software Development',
     icon: 'Code2',
+    image: 'images/services/custom-software-development.png',
     title: 'Custom Software Development',
     shortDescription: 'Software built around how your business actually works, not the other way around.',
     metaDescription:
@@ -62,6 +64,7 @@ export const services: Service[] = [
     slug: 'website-development',
     category: 'Software Development',
     icon: 'Globe',
+    image: 'images/services/website-development.png',
     title: 'Website Development',
     shortDescription: 'Fast, modern, mobile-first websites designed to convert visitors into customers.',
     metaDescription:
@@ -104,6 +107,7 @@ export const services: Service[] = [
     slug: 'web-application-development',
     category: 'Software Development',
     icon: 'LayoutGrid',
+    image: 'images/services/web-application-development.png',
     title: 'Web Application Development',
     shortDescription: 'Interactive web applications and portals that power real business operations.',
     metaDescription:
@@ -146,6 +150,7 @@ export const services: Service[] = [
     slug: 'mobile-application-development',
     category: 'Software Development',
     icon: 'Smartphone',
+    image: 'images/services/mobile-application-development.png',
     title: 'Mobile Application Development',
     shortDescription: 'Mobile apps that put your business directly in your customers’ hands.',
     metaDescription:
@@ -188,6 +193,7 @@ export const services: Service[] = [
     slug: 'saas-development',
     category: 'Software Development',
     icon: 'Cloud',
+    image: 'images/services/saas-development.png',
     title: 'SaaS Development',
     shortDescription: 'From SaaS idea to a scalable, subscription-ready product.',
     metaDescription:
@@ -230,6 +236,7 @@ export const services: Service[] = [
     slug: 'crm-erp-solutions',
     category: 'Software Development',
     icon: 'Database',
+    image: 'images/services/crm-erp-solutions.png',
     title: 'CRM and ERP Solutions',
     shortDescription: 'Custom CRM and ERP systems built around your sales and operations process.',
     metaDescription:
@@ -272,6 +279,7 @@ export const services: Service[] = [
     slug: 'business-automation',
     category: 'Software Development',
     icon: 'Workflow',
+    image: 'images/services/business-automation.png',
     title: 'Business Process Automation',
     shortDescription: 'Automating the repetitive work that’s quietly costing your team time.',
     metaDescription:
@@ -314,6 +322,7 @@ export const services: Service[] = [
     slug: 'ui-ux-design',
     category: 'Software Development',
     icon: 'PenTool',
+    image: 'images/services/ui-ux-design.png',
     title: 'UI/UX Design',
     shortDescription: 'Interfaces designed to be clear, usable, and genuinely easy to navigate.',
     metaDescription:
@@ -356,6 +365,7 @@ export const services: Service[] = [
     slug: 'digital-marketing',
     category: 'Digital Marketing',
     icon: 'TrendingUp',
+    image: 'images/services/digital-marketing.png',
     title: 'Digital Marketing',
     shortDescription: 'A clear, strategic approach to growing your visibility online.',
     metaDescription:
@@ -397,6 +407,7 @@ export const services: Service[] = [
     slug: 'social-media-marketing',
     category: 'Digital Marketing',
     icon: 'Share2',
+    image: 'images/services/social-media-marketing.png',
     title: 'Social Media Marketing',
     shortDescription: 'Consistent, on-brand social media management and content.',
     metaDescription:
@@ -438,6 +449,7 @@ export const services: Service[] = [
     slug: 'instagram-marketing',
     category: 'Digital Marketing',
     icon: 'Instagram',
+    image: 'images/services/instagram-marketing.png',
     title: 'Instagram Marketing',
     shortDescription: 'Strategic Instagram content built for visibility and genuine engagement.',
     metaDescription:
@@ -479,6 +491,7 @@ export const services: Service[] = [
     slug: 'facebook-marketing',
     category: 'Digital Marketing',
     icon: 'ThumbsUp',
+    image: 'images/services/facebook-marketing.png',
     title: 'Facebook Marketing',
     shortDescription: 'Facebook content and advertising built around real business goals.',
     metaDescription:

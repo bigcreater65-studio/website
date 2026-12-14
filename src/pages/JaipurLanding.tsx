@@ -66,24 +66,24 @@ export default function JaipurLanding() {
 
       <section className="bg-[var(--color-bg)] py-16 sm:py-20">
         <Container>
-          <h2 className="mb-6 text-xl font-bold text-white">Our Jaipur services</h2>
+          <h2 className="mb-6 text-xl font-bold text-slate-900">Our Jaipur services</h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <Link to="/website-development/" className="glass-border rounded-xl bg-[var(--color-card)] p-5 text-sm font-medium text-white hover:border-cyan-400/40">
+            <Link to="/website-development/" className="glass-border rounded-xl bg-[var(--color-card)] p-5 text-sm font-medium text-slate-900 hover:border-blue-400">
               Website Development in Jaipur
             </Link>
-            <Link to="/custom-software-development/" className="glass-border rounded-xl bg-[var(--color-card)] p-5 text-sm font-medium text-white hover:border-cyan-400/40">
+            <Link to="/custom-software-development/" className="glass-border rounded-xl bg-[var(--color-card)] p-5 text-sm font-medium text-slate-900 hover:border-blue-400">
               Software Development in Jaipur
             </Link>
-            <Link to="/digital-marketing/" className="glass-border rounded-xl bg-[var(--color-card)] p-5 text-sm font-medium text-white hover:border-cyan-400/40">
+            <Link to="/digital-marketing/" className="glass-border rounded-xl bg-[var(--color-card)] p-5 text-sm font-medium text-slate-900 hover:border-blue-400">
               Digital Marketing in Jaipur
             </Link>
-            <Link to="/social-media-marketing/" className="glass-border rounded-xl bg-[var(--color-card)] p-5 text-sm font-medium text-white hover:border-cyan-400/40">
+            <Link to="/social-media-marketing/" className="glass-border rounded-xl bg-[var(--color-card)] p-5 text-sm font-medium text-slate-900 hover:border-blue-400">
               Social Media Marketing in Jaipur
             </Link>
           </div>
           <p className="mt-8 text-sm text-[var(--color-muted)]">
             Based outside Jaipur? We also work with businesses across India and internationally &mdash; see our{' '}
-            <Link to="/contact/" className="text-cyan-300 hover:underline">contact page</Link> to get started.
+            <Link to="/contact/" className="font-medium text-blue-600 hover:underline">contact page</Link> to get started.
           </p>
         </Container>
       </section>

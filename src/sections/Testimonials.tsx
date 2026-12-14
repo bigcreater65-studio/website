@@ -23,9 +23,9 @@ export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((t) => (
             <blockquote key={t.name} className="glass-border rounded-2xl bg-[var(--color-card)] p-6">
-              <p className="text-sm leading-relaxed text-white/90">&ldquo;{t.quote}&rdquo;</p>
+              <p className="text-sm leading-relaxed text-slate-700">&ldquo;{t.quote}&rdquo;</p>
               <footer className="mt-4 text-sm text-[var(--color-muted)]">
-                <span className="font-semibold text-white">{t.name}</span>
+                <span className="font-semibold text-slate-900">{t.name}</span>
                 {t.company ? `, ${t.role} at ${t.company}` : `, ${t.role}`}
               </footer>
             </blockquote>

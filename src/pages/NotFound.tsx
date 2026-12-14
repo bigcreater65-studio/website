@@ -8,7 +8,7 @@ export default function NotFound() {
       <section className="flex min-h-[60vh] items-center bg-[var(--color-bg)] py-28">
         <Container className="max-w-xl text-center">
           <p className="text-gradient text-6xl font-bold">404</p>
-          <h1 className="mt-4 text-2xl font-bold text-white">Page not found</h1>
+          <h1 className="mt-4 text-2xl font-bold text-slate-900">Page not found</h1>
           <p className="mt-3 text-sm text-[var(--color-muted)]">
             The page you&rsquo;re looking for doesn&rsquo;t exist or may have moved.
           </p>

@@ -27,7 +27,7 @@ function ScrollToTop() {
 function RouteFallback() {
   return (
     <div className="flex min-h-[60vh] items-center justify-center bg-[var(--color-bg)]">
-      <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-cyan-400" aria-label="Loading" />
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-200 border-t-blue-600" aria-label="Loading" />
     </div>
   )
 }

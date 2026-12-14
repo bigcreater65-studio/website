@@ -7,7 +7,7 @@ export function Container({ children, className = '' }: { children: ReactNode; c
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-cyan-300/90 uppercase">
+    <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-blue-600 uppercase">
       {children}
     </p>
   )
@@ -25,10 +25,10 @@ type ButtonProps = {
 
 const buttonStyles = {
   primary:
-    'bg-gradient-to-r from-blue-500 to-cyan-400 text-white shadow-lg shadow-blue-500/20 hover:shadow-cyan-400/30 hover:-translate-y-0.5',
+    'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg shadow-blue-600/20 hover:shadow-blue-500/30 hover:-translate-y-0.5',
   secondary:
-    'glass-border bg-white/5 text-white hover:bg-white/10 hover:-translate-y-0.5',
-  ghost: 'text-white/80 hover:text-white',
+    'border border-slate-300 bg-white text-slate-900 shadow-xs hover:border-blue-400 hover:bg-slate-50 hover:-translate-y-0.5',
+  ghost: 'text-slate-700 hover:text-slate-950',
 }
 
 export function Button({ children, href, to, variant = 'primary', className = '', onClick, type = 'button' }: ButtonProps) {
@@ -59,7 +59,6 @@ export function SectionHeading({
   eyebrow,
   title,
   description,
-  light = false,
   align = 'left',
 }: {
   eyebrow?: string
@@ -71,9 +70,9 @@ export function SectionHeading({
   return (
     <div className={`${align === 'center' ? 'text-center mx-auto max-w-2xl' : 'max-w-2xl'} mb-12`}>
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <h2 className={`text-3xl sm:text-4xl font-bold ${light ? 'text-[#0b1324]' : 'text-white'}`}>{title}</h2>
+      <h2 className="text-3xl sm:text-4xl font-bold text-slate-900">{title}</h2>
       {description && (
-        <p className={`mt-4 text-base sm:text-lg ${light ? 'text-slate-600' : 'text-[var(--color-muted)]'}`}>{description}</p>
+        <p className="mt-4 text-base sm:text-lg text-[var(--color-muted)]">{description}</p>
       )}
     </div>
   )
@@ -89,7 +88,7 @@ export function Card({ children, className = '' }: { children: ReactNode; classN
 
 export function Badge({ children }: { children: ReactNode }) {
   return (
-    <span className="glass-border inline-flex items-center rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-[var(--color-muted)]">
+    <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
       {children}
     </span>
   )

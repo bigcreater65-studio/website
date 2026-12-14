@@ -5,7 +5,7 @@ export function Accordion({ items }: { items: { q: string; a: string }[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <div className="divide-y divide-white/10 glass-border rounded-2xl bg-[var(--color-card)]">
+    <div className="divide-y divide-slate-200 glass-border rounded-2xl bg-[var(--color-card)]">
       {items.map((item, i) => {
         const isOpen = openIndex === i
         const panelId = `faq-panel-${i}`
@@ -19,12 +19,12 @@ export function Accordion({ items }: { items: { q: string; a: string }[] }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : i)}
-                className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left text-base font-semibold text-white hover:text-cyan-300 transition-colors"
+                className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left text-base font-semibold text-slate-900 hover:text-blue-600 transition-colors"
               >
                 <span>{item.q}</span>
                 <ChevronDown
                   aria-hidden="true"
-                  className={`h-5 w-5 flex-shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-cyan-300' : 'text-[var(--color-muted)]'}`}
+                  className={`h-5 w-5 flex-shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-blue-600' : 'text-[var(--color-muted)]'}`}
                 />
               </button>
             </h3>

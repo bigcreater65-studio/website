@@ -53,12 +53,12 @@ function ContactInfoCard({
 }) {
   const content = (
     <div className="glass-border flex items-center gap-4 rounded-xl bg-[var(--color-card)] p-5">
-      <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500/20 to-cyan-400/20">
-        <Icon className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+      <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-blue-50">
+        <Icon className="h-4 w-4 text-blue-600" aria-hidden="true" />
       </div>
       <div>
         <p className="text-xs text-[var(--color-muted)]">{label}</p>
-        <p className="text-sm font-medium text-white">{value}</p>
+        <p className="text-sm font-medium text-slate-900">{value}</p>
       </div>
     </div>
   )

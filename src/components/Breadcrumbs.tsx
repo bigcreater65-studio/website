@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 
-export function Breadcrumbs({ items, light = false }: { items: { name: string; path: string }[]; light?: boolean }) {
-  const mutedClass = light ? 'text-slate-500' : 'text-[var(--color-muted)]'
-  const linkClass = light ? 'hover:text-blue-600' : 'hover:text-cyan-300'
+export function Breadcrumbs({ items }: { items: { name: string; path: string }[]; light?: boolean }) {
+  const mutedClass = 'text-slate-500'
+  const linkClass = 'hover:text-blue-600'
 
   return (
     <nav aria-label="Breadcrumb" className="mb-6">

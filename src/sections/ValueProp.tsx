@@ -35,8 +35,8 @@ export function ValueProp() {
         <div ref={ref} className="grid gap-6 sm:grid-cols-3">
           {points.map((p) => (
             <div key={p.title} data-reveal className="glass-border rounded-2xl bg-[var(--color-card)] p-7">
-              <p.icon className="h-7 w-7 text-cyan-300" aria-hidden="true" />
-              <h3 className="mt-5 text-lg font-semibold text-white">{p.title}</h3>
+              <p.icon className="h-7 w-7 text-blue-600" aria-hidden="true" />
+              <h3 className="mt-5 text-lg font-semibold text-slate-900">{p.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)]">{p.description}</p>
             </div>
           ))}

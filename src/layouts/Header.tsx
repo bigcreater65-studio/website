@@ -26,11 +26,11 @@ export function Header() {
   return (
     <header
       className={`fixed top-0 z-50 w-full transition-all duration-300 ${
-        scrolled ? 'bg-[#080e1c]/90 backdrop-blur-md border-b border-white/10' : 'bg-transparent'
+        scrolled ? 'bg-white/90 backdrop-blur-md border-b border-slate-200/90 shadow-xs' : 'bg-white/70 backdrop-blur-sm border-b border-slate-100'
       }`}
     >
       <Container className="flex h-18 items-center justify-between py-4">
-        <NavLink to="/" className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-white" onClick={() => setMobileOpen(false)}>
+        <NavLink to="/" className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900" onClick={() => setMobileOpen(false)}>
           <Logo />
           BIG<span className="text-gradient">CREATER65</span>
         </NavLink>
@@ -42,8 +42,8 @@ export function Header() {
               to={item.href}
               end={item.href === '/'}
               className={({ isActive }) =>
-                `text-sm font-medium transition-colors hover:text-cyan-300 ${
-                  isActive ? 'text-cyan-300' : 'text-white/80'
+                `text-sm font-medium transition-colors hover:text-blue-600 ${
+                  isActive ? 'text-blue-600' : 'text-slate-600'
                 }`
               }
             >
@@ -60,7 +60,7 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex items-center justify-center rounded-lg p-2 text-white md:hidden"
+          className="inline-flex items-center justify-center rounded-lg p-2 text-slate-900 md:hidden"
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((v) => !v)}
@@ -70,7 +70,7 @@ export function Header() {
       </Container>
 
       {mobileOpen && (
-        <div className="border-t border-white/10 bg-[#080e1c] md:hidden">
+        <div className="border-t border-slate-200 bg-white md:hidden">
           <Container className="flex flex-col gap-1 py-4">
             {nav.map((item) => (
               <NavLink
@@ -79,7 +79,7 @@ export function Header() {
                 end={item.href === '/'}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
-                  `rounded-lg px-3 py-3 text-base font-medium ${isActive ? 'bg-white/5 text-cyan-300' : 'text-white/85'}`
+                  `rounded-lg px-3 py-3 text-base font-medium ${isActive ? 'bg-blue-50 text-blue-600' : 'text-slate-700'}`
                 }
               >
                 {item.label}

@@ -127,7 +127,7 @@ export default function BlogIndex() {
                   onChange={(e) => handleQueryChange(e.target.value)}
                   placeholder="Search 1,000+ guides by industry, topic, or keyword..."
                   aria-label="Search blog articles"
-                  className="w-full rounded-xl border border-white/10 bg-[var(--color-card)] py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-[var(--color-muted)] focus:border-cyan-400/50 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 shadow-xs focus:border-blue-500 focus:outline-none"
                 />
               </div>
               {!loading && filtered.length > 0 && (
@@ -149,8 +149,8 @@ export default function BlogIndex() {
                     onClick={() => handleCategoryChange(cat)}
                     className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                       isActive
-                        ? 'border-cyan-400/60 bg-cyan-400/15 text-cyan-200'
-                        : 'border-white/10 bg-[var(--color-card)] text-[var(--color-muted)] hover:border-white/25 hover:text-white'
+                        ? 'border-blue-600 bg-blue-50 text-blue-700'
+                        : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900'
                     }`}
                   >
                     {cat} <span className="ml-1 opacity-70">({count})</span>
@@ -168,7 +168,7 @@ export default function BlogIndex() {
             </div>
           ) : paginated.length === 0 ? (
             <div className="glass-border rounded-2xl bg-[var(--color-card)] p-10 text-center">
-              <p className="text-base font-medium text-white">No articles matched "{query}".</p>
+              <p className="text-base font-medium text-slate-900">No articles matched "{query}".</p>
               <button
                 type="button"
                 onClick={() => {
@@ -176,7 +176,7 @@ export default function BlogIndex() {
                   setActiveCategory('All')
                   setPage(1)
                 }}
-                className="mt-4 text-sm text-cyan-300 hover:underline"
+                className="mt-4 text-sm font-medium text-blue-600 hover:underline"
               >
                 Reset filters
               </button>
@@ -187,9 +187,9 @@ export default function BlogIndex() {
                 <Link
                   key={post.slug}
                   to={`/blog/${post.slug}/`}
-                  className="group glass-border flex flex-col overflow-hidden rounded-2xl bg-[var(--color-card)] transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/40"
+                  className="group glass-border flex flex-col overflow-hidden rounded-2xl bg-[var(--color-card)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/60"
                 >
-                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-[#070D1B]">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-slate-200 bg-slate-100">
                     <img
                       src={assetUrl(`images/blog/${post.slug}.svg`)}
                       alt={post.title}
@@ -204,7 +204,7 @@ export default function BlogIndex() {
                     <div>
                       <Badge>{post.category}</Badge>
                     </div>
-                    <h2 className="mt-3 text-base font-semibold leading-snug text-white transition-colors group-hover:text-cyan-200">
+                    <h2 className="mt-3 text-base font-semibold leading-snug text-slate-900 transition-colors group-hover:text-blue-600">
                       {post.title}
                     </h2>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--color-muted)]">{post.excerpt}</p>
@@ -227,7 +227,7 @@ export default function BlogIndex() {
                   setPage((p) => Math.max(1, p - 1))
                   window.scrollTo({ top: 0, behavior: 'smooth' })
                 }}
-                className="rounded-lg border border-white/10 bg-[var(--color-card)] px-3.5 py-2 text-xs font-medium text-white disabled:opacity-40"
+                className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:border-slate-300 disabled:opacity-40"
               >
                 Previous
               </button>
@@ -246,8 +246,8 @@ export default function BlogIndex() {
                     }}
                     className={`rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors ${
                       item === currentPage
-                        ? 'border-cyan-400/60 bg-cyan-400/15 text-cyan-200'
-                        : 'border-white/10 bg-[var(--color-card)] text-[var(--color-muted)] hover:text-white'
+                        ? 'border-blue-600 bg-blue-50 text-blue-700'
+                        : 'border-slate-200 bg-white text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     {item}
@@ -261,7 +261,7 @@ export default function BlogIndex() {
                   setPage((p) => Math.min(totalPages, p + 1))
                   window.scrollTo({ top: 0, behavior: 'smooth' })
                 }}
-                className="rounded-lg border border-white/10 bg-[var(--color-card)] px-3.5 py-2 text-xs font-medium text-white disabled:opacity-40"
+                className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:border-slate-300 disabled:opacity-40"
               >
                 Next
               </button>

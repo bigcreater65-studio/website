@@ -49,15 +49,15 @@ function Nodes() {
         <mesh key={i} position={p}>
           <icosahedronGeometry args={[i % 3 === 0 ? 0.16 : 0.09, 0]} />
           <meshStandardMaterial
-            color={i % 3 === 0 ? '#27d8e8' : '#3478f6'}
-            emissive={i % 3 === 0 ? '#27d8e8' : '#3478f6'}
-            emissiveIntensity={0.6}
+            color={i % 3 === 0 ? '#06b6d4' : '#2563eb'}
+            emissive={i % 3 === 0 ? '#06b6d4' : '#2563eb'}
+            emissiveIntensity={0.25}
             roughness={0.3}
           />
         </mesh>
       ))}
       {connections.map(([a, b], i) => (
-        <Line key={i} points={[a, b]} color="#3478f6" transparent opacity={0.18} lineWidth={1} />
+        <Line key={i} points={[a, b]} color="#2563eb" transparent opacity={0.14} lineWidth={1} />
       ))}
     </group>
   )
@@ -74,7 +74,7 @@ export default function Hero3DScene() {
       <pointLight position={[5, 5, 5]} intensity={40} color="#3478f6" />
       <pointLight position={[-5, -3, -5]} intensity={20} color="#27d8e8" />
       <Nodes />
-      <Sparkles count={60} scale={[8, 5, 4]} size={1.4} speed={0.25} opacity={0.5} color="#aab5c8" />
+      <Sparkles count={50} scale={[8, 5, 4]} size={1.6} speed={0.25} opacity={0.35} color="#2563eb" />
     </Canvas>
   )
 }

@@ -10,11 +10,11 @@ export function Process() {
       <Container>
         <SectionHeading eyebrow="How We Work" title="From idea to launch." />
         <div ref={ref} className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="pointer-events-none absolute left-0 right-0 top-10 hidden h-px bg-gradient-to-r from-transparent via-white/15 to-transparent lg:block" />
+          <div className="pointer-events-none absolute left-0 right-0 top-10 hidden h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent lg:block" />
           {processSteps.map((step) => (
             <div key={step.number} data-reveal className="relative glass-border rounded-2xl bg-[var(--color-card)] p-6">
               <span className="text-gradient text-3xl font-bold">{step.number}</span>
-              <h3 className="mt-3 text-lg font-semibold text-white">{step.title}</h3>
+              <h3 className="mt-3 text-lg font-semibold text-slate-900">{step.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)]">{step.description}</p>
             </div>
           ))}

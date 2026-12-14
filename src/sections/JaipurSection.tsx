@@ -24,10 +24,10 @@ export function JaipurSection() {
               <Link
                 key={item.title}
                 to={item.href}
-                className="glass-border flex items-start gap-3 rounded-xl bg-[var(--color-card)] p-5 transition-colors hover:border-cyan-400/40"
+                className="glass-border flex items-start gap-3 rounded-xl bg-[var(--color-card)] p-5 transition-colors hover:border-blue-400"
               >
-                <MapPin className="mt-0.5 h-5 w-5 flex-shrink-0 text-cyan-300" aria-hidden="true" />
-                <span className="text-sm font-medium text-white">{item.title}</span>
+                <MapPin className="mt-0.5 h-5 w-5 flex-shrink-0 text-blue-600" aria-hidden="true" />
+                <span className="text-sm font-medium text-slate-900">{item.title}</span>
               </Link>
             ))}
           </div>

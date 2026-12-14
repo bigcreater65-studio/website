@@ -56,9 +56,9 @@ export default function BlogPost() {
     return (
       <section className="bg-[var(--color-bg)] py-28">
         <Container className="max-w-3xl">
-          <div className="h-8 w-32 animate-pulse rounded-full bg-white/10" />
-          <div className="mt-6 h-12 w-3/4 animate-pulse rounded-xl bg-white/10" />
-          <div className="mt-8 aspect-[16/9] w-full animate-pulse rounded-2xl bg-white/10" />
+          <div className="h-8 w-32 animate-pulse rounded-full bg-slate-200" />
+          <div className="mt-6 h-12 w-3/4 animate-pulse rounded-xl bg-slate-200" />
+          <div className="mt-8 aspect-[16/9] w-full animate-pulse rounded-2xl bg-slate-200" />
         </Container>
       </section>
     )
@@ -92,7 +92,7 @@ export default function BlogPost() {
         <Container className="max-w-3xl">
           <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog/' }, { name: post.title, path: `/blog/${post.slug}/` }]} />
           <Badge>{post.category}</Badge>
-          <h1 className="mt-4 text-3xl font-bold leading-tight text-white sm:text-4xl">{post.title}</h1>
+          <h1 className="mt-4 text-3xl font-bold leading-tight text-slate-900 sm:text-4xl">{post.title}</h1>
 
           <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-[var(--color-muted)]">
             <span>{post.author}</span>
@@ -102,7 +102,7 @@ export default function BlogPost() {
             <span>{post.readTime}</span>
           </div>
 
-          <div className="mt-7 overflow-hidden rounded-2xl border border-white/10 bg-[#070D1B]">
+          <div className="mt-7 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
             <img
               src={assetUrl(`images/blog/${post.slug}.svg`)}
               alt={post.title}
@@ -113,15 +113,15 @@ export default function BlogPost() {
           </div>
 
           {post.keyTakeaways && post.keyTakeaways.length > 0 && (
-            <aside className="mt-8 rounded-2xl border border-cyan-400/25 bg-cyan-400/5 p-6">
-              <div className="flex items-center gap-2 text-sm font-semibold text-cyan-300">
+            <aside className="mt-8 rounded-2xl border border-blue-200 bg-blue-50/60 p-6">
+              <div className="flex items-center gap-2 text-sm font-semibold text-blue-700">
                 <Sparkles className="h-4 w-4" />
                 <span>Key Takeaways</span>
               </div>
               <ul className="mt-3 space-y-2.5">
                 {post.keyTakeaways.map((point, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--color-muted)]">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" />
+                  <li key={idx} className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -130,12 +130,12 @@ export default function BlogPost() {
           )}
 
           {tocItems.length >= 3 && (
-            <nav aria-label="Table of contents" className="mt-6 rounded-2xl border border-white/10 bg-[var(--color-card)] p-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">In This Guide</p>
-              <ol className="mt-3 space-y-1.5 text-sm text-[var(--color-muted)]">
+            <nav aria-label="Table of contents" className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">In This Guide</p>
+              <ol className="mt-3 space-y-1.5 text-sm text-slate-600">
                 {tocItems.map((item) => (
                   <li key={item.id}>
-                    <a href={`#${item.id}`} className="transition-colors hover:text-cyan-300">
+                    <a href={`#${item.id}`} className="transition-colors hover:text-blue-600">
                       {item.heading}
                     </a>
                   </li>
@@ -147,7 +147,7 @@ export default function BlogPost() {
           <div className="mt-8 space-y-7">
             {post.sections.map((section, i) => (
               <div key={i} id={section.heading ? `section-${i}` : undefined} className="scroll-mt-24">
-                {section.heading && <h2 className="mb-3 text-xl font-semibold text-white">{section.heading}</h2>}
+                {section.heading && <h2 className="mb-3 text-xl font-semibold text-slate-900">{section.heading}</h2>}
                 {section.paragraphs.map((p, j) => (
                   <p key={j} className="mb-3.5 text-base leading-relaxed text-[var(--color-muted)]">
                     {p}
@@ -158,15 +158,15 @@ export default function BlogPost() {
           </div>
 
           {post.checklist && post.checklist.length > 0 && (
-            <section className="mt-10 rounded-2xl border border-blue-400/25 bg-[var(--color-card)] p-6">
-              <div className="flex items-center gap-2 text-base font-semibold text-white">
-                <ListChecks className="h-5 w-5 text-cyan-400" />
+            <section className="mt-10 rounded-2xl border border-blue-200 bg-slate-50 p-6">
+              <div className="flex items-center gap-2 text-base font-semibold text-slate-900">
+                <ListChecks className="h-5 w-5 text-blue-600" />
                 <h2>Actionable Implementation Checklist</h2>
               </div>
               <ul className="mt-4 space-y-3">
                 {post.checklist.map((step, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-sm leading-relaxed text-[var(--color-muted)]">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cyan-400/15 text-xs font-semibold text-cyan-300">
+                  <li key={idx} className="flex items-start gap-3 text-sm leading-relaxed text-slate-700">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-semibold text-blue-700">
                       {idx + 1}
                     </span>
                     <span>{step}</span>
@@ -177,12 +177,12 @@ export default function BlogPost() {
           )}
 
           {post.faqs && post.faqs.length > 0 && (
-            <section className="mt-10 rounded-2xl border border-white/10 bg-[var(--color-card)] p-6">
-              <h2 className="text-lg font-semibold text-white">Frequently Asked Questions</h2>
+            <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-6">
+              <h2 className="text-lg font-semibold text-slate-900">Frequently Asked Questions</h2>
               <div className="mt-4 space-y-4">
                 {post.faqs.map((item, idx) => (
                   <div key={idx}>
-                    <h3 className="text-sm font-semibold text-cyan-300">{item.q}</h3>
+                    <h3 className="text-sm font-semibold text-blue-700">{item.q}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-[var(--color-muted)]">{item.a}</p>
                   </div>
                 ))}
@@ -192,7 +192,7 @@ export default function BlogPost() {
 
           <div className="mt-6 flex flex-wrap gap-2">
             {post.tags.map((tag) => (
-              <span key={tag} className="glass-border rounded-full bg-white/5 px-3 py-1 text-xs text-[var(--color-muted)]">
+              <span key={tag} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs text-slate-600">
                 #{tag.replace(/\s+/g, '')}
               </span>
             ))}
@@ -209,17 +209,17 @@ export default function BlogPost() {
       {related.length > 0 && (
         <section className="bg-[var(--color-bg-secondary)] py-16 sm:py-20">
           <Container className="max-w-3xl">
-            <h2 className="mb-6 text-xl font-bold text-white">Related Articles</h2>
+            <h2 className="mb-6 text-xl font-bold text-slate-900">Related Articles</h2>
             <div className="grid gap-5 sm:grid-cols-2">
               {related.map((p) => (
-                <Link key={p.slug} to={`/blog/${p.slug}/`} className="glass-border rounded-xl bg-[var(--color-card)] p-5 hover:border-cyan-400/40">
-                  <p className="text-sm font-semibold text-white">{p.title}</p>
+                <Link key={p.slug} to={`/blog/${p.slug}/`} className="glass-border rounded-xl bg-[var(--color-card)] p-5 hover:border-blue-400">
+                  <p className="text-sm font-semibold text-slate-900">{p.title}</p>
                   <p className="mt-2 text-xs leading-relaxed text-[var(--color-muted)]">{p.excerpt}</p>
                 </Link>
               ))}
             </div>
             <p className="mt-6 text-sm text-[var(--color-muted)]">
-              Or see <Link to="/blog/" className="text-cyan-300 hover:underline">all 1,000 articles</Link>.
+              Or see <Link to="/blog/" className="font-medium text-blue-600 hover:underline">all 1,000 articles</Link>.
             </p>
           </Container>
         </section>

@@ -39,7 +39,7 @@ export default function Portfolio() {
                 onClick={() => setFilter(c)}
                 aria-pressed={filter === c}
                 className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
-                  filter === c ? 'border-cyan-400 bg-cyan-400/10 text-cyan-300' : 'glass-border text-white/70 hover:text-white'
+                  filter === c ? 'border-blue-600 bg-blue-50 text-blue-700 font-medium' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900'
                 }`}
               >
                 {c}

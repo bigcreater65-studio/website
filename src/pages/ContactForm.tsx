@@ -113,8 +113,8 @@ export function ContactForm() {
   if (status === 'success') {
     return (
       <div className="glass-border flex flex-col items-center rounded-2xl bg-[var(--color-card)] p-10 text-center">
-        <CheckCircle2 className="h-10 w-10 text-emerald-400" aria-hidden="true" />
-        <h3 className="mt-4 text-lg font-semibold text-white">Your inquiry has been sent.</h3>
+        <CheckCircle2 className="h-10 w-10 text-emerald-600" aria-hidden="true" />
+        <h3 className="mt-4 text-lg font-semibold text-slate-900">Your inquiry has been sent.</h3>
         <p className="mt-2 max-w-sm text-sm text-[var(--color-muted)]">
           Thank you for reaching out &mdash; we&rsquo;ll get back to you shortly.
         </p>
@@ -186,7 +186,7 @@ export function ContactForm() {
         <label className="flex items-start gap-3 text-sm text-[var(--color-muted)]">
           <input
             type="checkbox"
-            className="mt-0.5 h-4 w-4 rounded border-white/20 bg-transparent"
+            className="mt-0.5 h-4 w-4 rounded border-slate-300 bg-white accent-blue-600"
             checked={form.consent}
             onChange={(e) => update('consent', e.target.checked)}
           />
@@ -196,7 +196,7 @@ export function ContactForm() {
       </div>
 
       {status === 'error' && (
-        <p className="flex items-center gap-2 rounded-lg bg-red-500/10 px-4 py-3 text-sm text-red-300">
+        <p className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           <AlertTriangle className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
           Something went wrong sending your inquiry. Please try again, or reach us directly via WhatsApp or Instagram.
         </p>
@@ -216,7 +216,7 @@ export function ContactForm() {
 }
 
 const inputClass =
-  'w-full rounded-lg border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-cyan-400/60 focus:outline-none focus:ring-1 focus:ring-cyan-400/40'
+  'w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20'
 
 function Field({
   label,
@@ -233,13 +233,13 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-medium text-white">
+      <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-medium text-slate-900">
         {label}
-        {required && <span className="text-cyan-300"> *</span>}
+        {required && <span className="text-blue-600"> *</span>}
       </label>
       {children}
       {error && (
-        <p className="mt-1.5 text-xs text-red-400" role="alert">
+        <p className="mt-1.5 text-xs text-red-600" role="alert">
           {error}
         </p>
       )}

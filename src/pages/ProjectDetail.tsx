@@ -39,7 +39,7 @@ export default function ProjectDetail() {
             <Badge>{project.industry}</Badge>
             {project.verified && <Badge>Live Demo — Verified</Badge>}
           </div>
-          <h1 className="text-3xl font-bold leading-tight text-white sm:text-4xl">{project.name}</h1>
+          <h1 className="text-3xl font-bold leading-tight text-slate-900 sm:text-4xl">{project.name}</h1>
           <p className="mt-4 text-base leading-relaxed text-[var(--color-muted)]">{project.description}</p>
 
           <div className="mt-7 flex flex-wrap gap-4">
@@ -48,7 +48,7 @@ export default function ProjectDetail() {
                 View Live Demo <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </Button>
             ) : (
-              <span className="glass-border rounded-full bg-white/5 px-6 py-3 text-sm font-medium text-[var(--color-muted)]">In Development</span>
+              <span className="rounded-full border border-slate-200 bg-slate-100 px-6 py-3 text-sm font-medium text-slate-600">In Development</span>
             )}
             <Button to="/contact/" variant="secondary">
               Discuss a Similar Project
@@ -65,7 +65,7 @@ export default function ProjectDetail() {
             width={960}
             height={600}
             loading="lazy"
-            className="w-full rounded-2xl border border-white/10"
+            className="w-full rounded-2xl border border-slate-200 shadow-sm"
           />
           <div className="flex justify-center">
             <img
@@ -73,7 +73,7 @@ export default function ProjectDetail() {
               alt={`${project.name} — mobile preview`}
               width={240}
               loading="lazy"
-              className="max-w-[240px] rounded-xl border border-white/10"
+              className="max-w-[240px] rounded-xl border border-slate-200 shadow-sm"
             />
           </div>
         </Container>
@@ -97,8 +97,8 @@ export default function ProjectDetail() {
           <SectionHeading eyebrow="Features" title="What this demo actually does." />
           <ul className="grid gap-4 sm:grid-cols-2">
             {project.features.map((f) => (
-              <li key={f} className="flex gap-3 rounded-xl border border-white/10 bg-[var(--color-card)] p-4 text-sm text-[var(--color-muted)]">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-cyan-300" aria-hidden="true" />
+              <li key={f} className="flex gap-3 rounded-xl border border-slate-200 bg-[var(--color-card)] p-4 text-sm text-[var(--color-muted)] shadow-xs">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-blue-600" aria-hidden="true" />
                 {f}
               </li>
             ))}

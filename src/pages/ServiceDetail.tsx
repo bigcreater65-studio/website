@@ -7,6 +7,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs'
 import { getServiceBySlug, services } from '../data/services'
 import { FaqSection } from '../sections/FaqSection'
 import { FinalCta } from '../sections/FinalCta'
+import { assetUrl } from '../utils/assetUrl'
 import NotFound from './NotFound'
 
 export default function ServiceDetail() {
@@ -36,25 +37,39 @@ export default function ServiceDetail() {
       />
 
       <section className="bg-[var(--color-bg)] py-20 sm:pt-28 sm:pb-20">
-        <Container className="max-w-3xl">
-          <Breadcrumbs
-            items={[
-              { name: 'Home', path: '/' },
-              { name: 'Services', path: '/services/' },
-              { name: service.title, path: `/${service.slug}/` },
-            ]}
-          />
-          <Badge>{service.category}</Badge>
-          <h1 className="mt-4 text-3xl font-bold leading-tight text-white sm:text-4xl">{service.heroHeadline}</h1>
-          <div className="mt-6 space-y-4 text-base leading-relaxed text-[var(--color-muted)]">
-            {service.intro.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
-          <div className="mt-8">
-            <Button to="/contact/" variant="primary">
-              Start Your {service.title} Project
-            </Button>
+        <Container>
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <Breadcrumbs
+                light
+                items={[
+                  { name: 'Home', path: '/' },
+                  { name: 'Services', path: '/services/' },
+                  { name: service.title, path: `/${service.slug}/` },
+                ]}
+              />
+              <Badge>{service.category}</Badge>
+              <h1 className="mt-4 text-3xl font-bold leading-tight text-slate-900 sm:text-4xl">{service.heroHeadline}</h1>
+              <div className="mt-6 space-y-4 text-base leading-relaxed text-[var(--color-muted)]">
+                {service.intro.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+              <div className="mt-8">
+                <Button to="/contact/" variant="primary">
+                  Start Your {service.title} Project
+                </Button>
+              </div>
+            </div>
+            <div className="lg:col-span-5">
+              <div className="glass-border overflow-hidden rounded-2xl bg-slate-50 shadow-lg shadow-slate-900/5">
+                <img
+                  src={assetUrl(service.image)}
+                  alt={service.title}
+                  className="aspect-[16/10] w-full object-cover"
+                />
+              </div>
+            </div>
           </div>
         </Container>
       </section>
@@ -125,7 +140,7 @@ export default function ServiceDetail() {
               ))}
             </div>
             <p className="mt-6 text-sm text-[var(--color-muted)]">
-              Or see <Link to="/services/" className="text-cyan-300 hover:underline">all services</Link>.
+              Or see <Link to="/services/" className="font-medium text-blue-600 hover:underline">all services</Link>.
             </p>
           </Container>
         </section>
