@@ -60,7 +60,7 @@ export default function BlogIndex() {
     <>
       <Seo
         title="Blog & Resources"
-        description="50 practical, original articles on web development, custom software, SaaS, CRM automation, local SEO, and digital marketing for businesses in Jaipur, across India, and internationally."
+        description={`${blogPosts.length} practical, original articles on web development, custom software, SaaS, CRM automation, local SEO, and digital marketing for businesses in Jaipur, across India, and internationally.`}
         path="/blog/"
         jsonLd={[organizationJsonLd(), breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog/' }])]}
       />

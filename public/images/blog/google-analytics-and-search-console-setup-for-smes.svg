@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Google Search Console &amp; Analytics: The 5 Metrics Every Business Owner Should Check Monthly">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070D1B"/>
+      <stop offset="55%" stop-color="#0C1930"/>
+      <stop offset="100%" stop-color="#091326"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="78%" cy="35%" r="48%">
+      <stop offset="0%" stop-color="#0891B2" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0891B2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="15%" cy="85%" r="40%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gradAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+
+  <!-- Top Accent Stripe -->
+  <rect x="0" y="0" width="1200" height="6" fill="url(#gradAccent)"/>
+
+  <!-- Left Editorial Block -->
+  <rect x="72" y="88" width="235" height="40" rx="20" fill="#06B6D4" fill-opacity="0.18" stroke="#22D3EE" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="96" y="114" fill="#22D3EE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700" letter-spacing="0.8">DIGITAL MARKETING</text>
+
+  <text x="72" y="214" fill="#FFFFFF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="46" font-weight="800">Google Search Console</text>
+  <text x="72" y="274" fill="#FFFFFF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="46" font-weight="800">&amp; Analytics: The 5</text>
+  <text x="72" y="334" fill="#FFFFFF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="46" font-weight="800">Metrics Every Business…</text>
+
+  <rect x="72" y="420" width="84" height="5" rx="2.5" fill="url(#gradAccent)"/>
+  <text x="72" y="466" fill="#94A3B8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="500">#GoogleSearchConsole   #Analytics</text>
+
+  <!-- Brand Footer -->
+  <text x="72" y="556" fill="#E2E8F0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700" letter-spacing="1.2">BIGCREATER65</text>
+  <text x="256" y="556" fill="#64748B" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="500">·  4 min read</text>
+
+  <!-- Right Topic Illustration -->
+  
+        <!-- Search Rankings & Schema Graph -->
+        <rect x="655" y="135" width="470" height="360" rx="24" fill="#0F1D36" stroke="#3B82F6" stroke-opacity="0.4" stroke-width="2"/>
+        <rect x="690" y="172" width="400" height="52" rx="14" fill="#162A4C" stroke="#3B82F6" stroke-opacity="0.5"/>
+        <rect x="715" y="192" width="180" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.9"/>
+        <rect x="690" y="248" width="400" height="64" rx="14" fill="#162A4C" stroke="#34D399" stroke-opacity="0.5"/>
+        <rect x="690" y="328" width="400" height="64" rx="14" fill="#162A4C"/>
+        <rect x="690" y="408" width="280" height="52" rx="14" fill="#162A4C"/>
+        <path d="M1020 435 L1055 395 L1085 415" stroke="#3B82F6" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      
+</svg>
