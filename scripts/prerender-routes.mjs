@@ -228,6 +228,16 @@ for (const post of blogPosts) {
     })
     .join('')
 
+  const takeawaysHtml =
+    post.keyTakeaways && post.keyTakeaways.length > 0
+      ? `<aside><h2>Key Takeaways</h2><ul>${post.keyTakeaways.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></aside>`
+      : ''
+
+  const checklistHtml =
+    post.checklist && post.checklist.length > 0
+      ? `<section><h2>Actionable Implementation Checklist</h2><ol>${post.checklist.map((c) => `<li>${esc(c)}</li>`).join('')}</ol></section>`
+      : ''
+
   const faqHtml =
     post.faqs && post.faqs.length > 0
       ? `<section><h2>Frequently Asked Questions</h2>${post.faqs
@@ -243,7 +253,7 @@ for (const post of blogPosts) {
     .filter(Boolean)
     .join('')
 
-  const bodyHtml = `<main><article><h1>${esc(post.title)}</h1><p>${esc(post.excerpt)}</p>${sectionsHtml}${faqHtml}${
+  const bodyHtml = `<main><article><h1>${esc(post.title)}</h1><p>${esc(post.excerpt)}</p>${takeawaysHtml}${sectionsHtml}${checklistHtml}${faqHtml}${
     relatedLinks ? `<aside><h2>Related Articles</h2><ul>${relatedLinks}</ul></aside>` : ''
   }</article></main>`
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
+import { CheckCircle2, Sparkles, ListChecks } from 'lucide-react'
 import { Seo, organizationJsonLd, breadcrumbJsonLd, articleJsonLd, faqJsonLd } from '../seo/Seo'
 import { Container, Badge, Button } from '../components/ui'
 import { Breadcrumbs } from '../components/Breadcrumbs'
@@ -9,6 +10,8 @@ import { FinalCta } from '../sections/FinalCta'
 import NotFound from './NotFound'
 
 type FullBlogPost = BlogPostType & {
+  keyTakeaways?: string[]
+  checklist?: string[]
   relatedPosts?: { slug: string; title: string; excerpt: string }[]
 }
 
@@ -62,6 +65,9 @@ export default function BlogPost() {
   }
 
   const related = post.relatedPosts ?? []
+  const tocItems = post.sections
+    .map((s, idx) => (s.heading ? { id: `section-${idx}`, heading: s.heading } : null))
+    .filter((x): x is { id: string; heading: string } => Boolean(x))
 
   return (
     <>
@@ -106,18 +112,69 @@ export default function BlogPost() {
             />
           </div>
 
-          <div className="mt-8 space-y-6">
+          {post.keyTakeaways && post.keyTakeaways.length > 0 && (
+            <aside className="mt-8 rounded-2xl border border-cyan-400/25 bg-cyan-400/5 p-6">
+              <div className="flex items-center gap-2 text-sm font-semibold text-cyan-300">
+                <Sparkles className="h-4 w-4" />
+                <span>Key Takeaways</span>
+              </div>
+              <ul className="mt-3 space-y-2.5">
+                {post.keyTakeaways.map((point, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--color-muted)]">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )}
+
+          {tocItems.length >= 3 && (
+            <nav aria-label="Table of contents" className="mt-6 rounded-2xl border border-white/10 bg-[var(--color-card)] p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">In This Guide</p>
+              <ol className="mt-3 space-y-1.5 text-sm text-[var(--color-muted)]">
+                {tocItems.map((item) => (
+                  <li key={item.id}>
+                    <a href={`#${item.id}`} className="transition-colors hover:text-cyan-300">
+                      {item.heading}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+
+          <div className="mt-8 space-y-7">
             {post.sections.map((section, i) => (
-              <div key={i}>
+              <div key={i} id={section.heading ? `section-${i}` : undefined} className="scroll-mt-24">
                 {section.heading && <h2 className="mb-3 text-xl font-semibold text-white">{section.heading}</h2>}
                 {section.paragraphs.map((p, j) => (
-                  <p key={j} className="mb-3 text-base leading-relaxed text-[var(--color-muted)]">
+                  <p key={j} className="mb-3.5 text-base leading-relaxed text-[var(--color-muted)]">
                     {p}
                   </p>
                 ))}
               </div>
             ))}
           </div>
+
+          {post.checklist && post.checklist.length > 0 && (
+            <section className="mt-10 rounded-2xl border border-blue-400/25 bg-[var(--color-card)] p-6">
+              <div className="flex items-center gap-2 text-base font-semibold text-white">
+                <ListChecks className="h-5 w-5 text-cyan-400" />
+                <h2>Actionable Implementation Checklist</h2>
+              </div>
+              <ul className="mt-4 space-y-3">
+                {post.checklist.map((step, idx) => (
+                  <li key={idx} className="flex items-start gap-3 text-sm leading-relaxed text-[var(--color-muted)]">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cyan-400/15 text-xs font-semibold text-cyan-300">
+                      {idx + 1}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {post.faqs && post.faqs.length > 0 && (
             <section className="mt-10 rounded-2xl border border-white/10 bg-[var(--color-card)] p-6">
