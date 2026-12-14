@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAVELI ROYALE JAIPUR — Boutique Heritage Hotel Demo | BIGCREATER65</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; background: #fffbf5; color: #1f2937; line-height: 1.5; }
+    .demo-bar { background: #1e293b; color: #f8fafc; padding: 10px 20px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .demo-bar a { color: #fbbf24; text-decoration: none; font-weight: 600; }
+    header { background: #fff; border-bottom: 1px solid #f3e8d2; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-size: 20px; font-weight: 800; letter-spacing: 2px; color: #78350f; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 20px 60px; }
+    .hero-box { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); color: #fff; border-radius: 24px; padding: 44px 36px; margin-bottom: 32px; }
+    .hero-box h1 { font-size: 38px; font-weight: 800; line-height: 1.15; }
+    .hero-box p { margin-top: 12px; font-size: 17px; opacity: 0.92; max-width: 620px; }
+    .grid { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 26px; align-items: start; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .room { background: #fff; border: 1.5px solid #f3e8d2; border-radius: 18px; padding: 22px; margin-bottom: 14px; cursor: pointer; transition: 0.15s; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+    .room.selected { border-color: #b45309; background: #fffbeb; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .tag { font-size: 11px; font-weight: 700; background: #fef3c7; color: #92400e; padding: 3px 9px; border-radius: 99px; }
+    .card { background: #fff; border: 1px solid #f3e8d2; border-radius: 20px; padding: 26px; box-shadow: 0 14px 32px rgba(120,53,15,0.08); }
+    label { display: block; font-size: 13px; font-weight: 700; margin: 12px 0 6px; color: #4b5563; }
+    input, select { width: 100%; border: 1px solid #d1d5db; border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .total { background: #fef3c7; border-radius: 12px; padding: 14px; margin-top: 16px; display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: #78350f; }
+    .btn { width: 100%; margin-top: 16px; background: #78350f; color: #fff; border: none; border-radius: 12px; padding: 14px; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .btn:hover { background: #92400e; }
+    .ok { margin-top: 14px; background: #f0fdf4; border: 1px solid #86efac; color: #166534; padding: 14px; border-radius: 12px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span>Interactive Concept Demo by <strong>BIGCREATER65</strong> — Boutique Heritage Hotel Website</span>
+    <a href="https://bigcreater65-studio.github.io/website/portfolio/hotel-resort-website/">← Back to BIGCREATER65</a>
+  </div>
+  <header>
+    <div class="brand">HAVELI ROYALE JAIPUR</div>
+    <span style="font-size:13px;font-weight:600;color:#92400e;">Near Amer Fort, Jaipur · Direct Booking Demo</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-box">
+      <h1>Heritage Architecture.<br/>Effortless Direct Bookings.</h1>
+      <p>Experience royal Rajasthani hospitality with transparent direct-booking rates, live stay calculator, and instant reservation requests.</p>
+    </section>
+
+    <div class="grid">
+      <section>
+        <h2 style="font-size:20px;font-weight:800;margin-bottom:14px;">Select Your Suite</h2>
+        <div id="rooms"></div>
+      </section>
+
+      <aside class="card">
+        <h2 style="font-size:20px;font-weight:800;margin-bottom:10px;">Instant Stay Calculator</h2>
+        <div id="selRoom" style="font-size:14px;color:#78350f;font-weight:700;"></div>
+        <div class="row2">
+          <div><label>Check-In</label><input id="cin" type="date" onchange="calc()" /></div>
+          <div><label>Nights</label><input id="nights" type="number" min="1" max="14" value="2" oninput="calc()" /></div>
+        </div>
+        <label>Guests</label>
+        <select id="guests"><option>2 Adults</option><option>2 Adults, 1 Child</option><option>4 Adults (Family)</option></select>
+        <label>Guest Name</label>
+        <input id="gname" placeholder="e.g. Aarav Mehta" />
+        <div class="total" id="totalBox"></div>
+        <button class="btn" onclick="reserve()">Request Direct Booking</button>
+        <div id="resOut"></div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const rooms = [
+      { id: 1, name: 'Courtyard Heritage Room', rate: 6500, tags: ['King Bed', 'Breakfast Included', 'Courtyard View'] },
+      { id: 2, name: 'Maharaja Jharokha Suite', rate: 11200, tags: ['Private Balcony', 'Pool Access', 'Butler Service'] },
+      { id: 3, name: 'Royal Pool Villa', rate: 16800, tags: ['Private Plunge Pool', 'Airport Transfer', 'All Meals'] },
+    ];
+    let selId = 1;
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('cin').value = today;
+
+    function calc() {
+      const r = rooms.find(x => x.id === selId);
+      const nights = Math.max(1, Number(document.getElementById('nights').value || 1));
+      document.getElementById('selRoom').textContent = `${r.name} · ₹${r.rate.toLocaleString('en-IN')}/night`;
+      document.getElementById('totalBox').innerHTML = `<span>${nights} Night${nights > 1 ? 's' : ''} Total</span><span style="font-size:22px;">₹${(r.rate * nights).toLocaleString('en-IN')}</span>`;
+    }
+
+    function render() {
+      document.getElementById('rooms').innerHTML = rooms.map(r => `
+        <div class="room ${r.id === selId ? 'selected' : ''}" onclick="selId=${r.id};render()">
+          <div>
+            <div style="font-size:18px;font-weight:800;">${r.name}</div>
+            <div class="tags">${r.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+          </div>
+          <div style="text-align:right;flex-shrink:0;">
+            <div style="font-size:22px;font-weight:900;color:#78350f;">₹${r.rate.toLocaleString('en-IN')}</div>
+            <div style="font-size:12px;color:#6b7280;">per night</div>
+          </div>
+        </div>
+      `).join('');
+      calc();
+    }
+
+    function reserve() {
+      const g = document.getElementById('gname').value.trim() || 'Guest';
+      const r = rooms.find(x => x.id === selId);
+      const n = Math.max(1, Number(document.getElementById('nights').value || 1));
+      document.getElementById('resOut').innerHTML = `<div class="ok"><strong>✓ Reservation Request Received (Demo)</strong><br/>${g} — ${r.name} for ${n} night(s). Total: ₹${(r.rate * n).toLocaleString('en-IN')}.</div>`;
+    }
+    render();
+  </script>
+</body>
+</html>

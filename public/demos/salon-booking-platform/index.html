@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELVET &amp; CO. STUDIO — Salon &amp; Spa Booking Demo | BIGCREATER65</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; background: #faf9f7; color: #1c1917; line-height: 1.5; }
+    .demo-bar { background: #1c1917; color: #f5f5f4; padding: 10px 20px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .demo-bar a { color: #fbbf24; text-decoration: none; font-weight: 600; }
+    header { background: #fff; border-bottom: 1px solid #e7e5e4; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-size: 20px; font-weight: 800; letter-spacing: 1.5px; }
+    .hero { max-width: 1120px; margin: 0 auto; padding: 40px 20px 20px; display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 28px; align-items: start; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+    h1 { font-size: 36px; font-weight: 800; line-height: 1.15; letter-spacing: -0.6px; }
+    .sub { color: #57534e; margin-top: 10px; font-size: 16px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 24px 0 18px; }
+    .tab { border: 1px solid #d6d3d1; background: #fff; padding: 8px 16px; border-radius: 99px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .tab.active { background: #1c1917; color: #fff; border-color: #1c1917; }
+    .svc-card { background: #fff; border: 1.5px solid #e7e5e4; border-radius: 16px; padding: 18px 20px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 14px; cursor: pointer; transition: 0.15s; }
+    .svc-card.selected { border-color: #d97706; background: #fffbeb; }
+    .price { font-size: 18px; font-weight: 800; color: #b45309; }
+    .booking { background: #fff; border: 1px solid #e7e5e4; border-radius: 20px; padding: 26px; box-shadow: 0 12px 32px rgba(28,25,23,0.06); position: sticky; top: 20px; }
+    .booking h2 { font-size: 20px; font-weight: 800; margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin: 14px 0 6px; color: #44403c; }
+    input, select { width: 100%; padding: 10px 14px; border: 1px solid #d6d3d1; border-radius: 10px; font-size: 14px; }
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .slot { border: 1px solid #d6d3d1; background: #fff; padding: 9px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .slot.active { background: #d97706; color: #fff; border-color: #d97706; }
+    .submit-btn { width: 100%; margin-top: 20px; background: #1c1917; color: #fff; border: none; border-radius: 12px; padding: 14px; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .submit-btn:hover { background: #d97706; }
+    .confirm { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 14px; padding: 18px; margin-top: 16px; color: #166534; font-size: 14px; }
+    .err { color: #dc2626; font-size: 13px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span>Interactive Concept Demo by <strong>BIGCREATER65</strong> — Salon &amp; Spa Appointment Booking</span>
+    <a href="https://bigcreater65-studio.github.io/website/portfolio/salon-booking-platform/">← Back to BIGCREATER65</a>
+  </div>
+  <header>
+    <div class="brand">VELVET &amp; CO. STUDIO</div>
+    <span style="font-size:13px;font-weight:600;color:#78716c;">C-Scheme, Jaipur · Open 10 AM – 8 PM</span>
+  </header>
+
+  <main class="hero">
+    <section>
+      <h1>Luxury Hair, Skin &amp; Spa — Booked in 30 Seconds.</h1>
+      <p class="sub">Select a treatment below, pick your preferred stylist and time slot, and receive instant confirmation.</p>
+      <div class="tabs" id="tabs"></div>
+      <div id="services"></div>
+    </section>
+
+    <aside class="booking">
+      <h2>Book Your Appointment</h2>
+      <div id="selectedSummary" style="background:#fafaf9;border:1px solid #e7e5e4;border-radius:12px;padding:12px 14px;font-size:14px;"></div>
+
+      <label for="stylist">Preferred Specialist</label>
+      <select id="stylist">
+        <option>Any Available Specialist</option>
+        <option>Meera Kapoor — Senior Hair Director</option>
+        <option>Rohan Verma — Skin &amp; Spa Lead</option>
+        <option>Ananya Jain — Bridal &amp; Makeup</option>
+      </select>
+
+      <label for="date">Appointment Date</label>
+      <input id="date" type="date" />
+
+      <label>Available Time Slots</label>
+      <div class="slots" id="slots"></div>
+
+      <label for="cname">Your Name</label>
+      <input id="cname" type="text" placeholder="e.g. Priya Sharma" />
+
+      <div id="err" class="err"></div>
+      <button class="submit-btn" onclick="bookNow()">Confirm Demo Booking</button>
+      <div id="confirmBox"></div>
+    </aside>
+  </main>
+
+  <script>
+    const catalog = [
+      { id: 1, cat: 'Hair', name: 'Signature Haircut & Blowdry', dur: '45 mins', price: 1200 },
+      { id: 2, cat: 'Hair', name: 'Keratin Smooth Therapy', dur: '90 mins', price: 4500 },
+      { id: 3, cat: 'Skin', name: 'Hydra-Glow Facial', dur: '60 mins', price: 2400 },
+      { id: 4, cat: 'Spa', name: 'Aromatherapy Deep Massage', dur: '60 mins', price: 2800 },
+      { id: 5, cat: 'Bridal', name: 'HD Bridal Makeup Trial', dur: '90 mins', price: 5500 },
+    ];
+    const times = ['10:30 AM', '12:00 PM', '2:00 PM', '3:30 PM', '5:00 PM', '6:30 PM'];
+    let activeCat = 'All';
+    let selectedId = 1;
+    let selectedSlot = '12:00 PM';
+
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('date').value = today;
+
+    function render() {
+      const cats = ['All', 'Hair', 'Skin', 'Spa', 'Bridal'];
+      document.getElementById('tabs').innerHTML = cats.map(c =>
+        `<button class="tab ${c === activeCat ? 'active' : ''}" onclick="activeCat='${c}';render()">${c}</button>`
+      ).join('');
+
+      const list = activeCat === 'All' ? catalog : catalog.filter(x => x.cat === activeCat);
+      document.getElementById('services').innerHTML = list.map(s => `
+        <div class="svc-card ${s.id === selectedId ? 'selected' : ''}" onclick="selectedId=${s.id};render()">
+          <div>
+            <div style="font-weight:800;font-size:16px;">${s.name}</div>
+            <div style="font-size:13px;color:#78716c;margin-top:2px;">${s.cat} · ${s.dur}</div>
+          </div>
+          <div class="price">₹${s.price.toLocaleString('en-IN')}</div>
+        </div>
+      `).join('');
+
+      const sel = catalog.find(x => x.id === selectedId);
+      document.getElementById('selectedSummary').innerHTML =
+        `<strong>${sel.name}</strong><div style="color:#78716c;margin-top:2px;">${sel.dur} · <strong>₹${sel.price.toLocaleString('en-IN')}</strong></div>`;
+
+      document.getElementById('slots').innerHTML = times.map(t =>
+        `<button type="button" class="slot ${t === selectedSlot ? 'active' : ''}" onclick="selectedSlot='${t}';render()">${t}</button>`
+      ).join('');
+    }
+
+    function bookNow() {
+      const name = document.getElementById('cname').value.trim();
+      const date = document.getElementById('date').value;
+      const stylist = document.getElementById('stylist').value;
+      const err = document.getElementById('err');
+      err.textContent = '';
+      if (!date || date < today) { err.textContent = 'Please select today or a future date.'; return; }
+      if (!name) { err.textContent = 'Please enter your name to confirm the demo booking.'; return; }
+      const sel = catalog.find(x => x.id === selectedId);
+      document.getElementById('confirmBox').innerHTML = `
+        <div class="confirm">
+          <strong>✓ Booking Confirmed (Demo)</strong><br/>
+          ${name} — <strong>${sel.name}</strong><br/>
+          ${date} at ${selectedSlot} with ${stylist}.
+        </div>`;
+    }
+    render();
+  </script>
+</body>
+</html>

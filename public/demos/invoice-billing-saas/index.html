@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BILLCRAFT PRO — GST Invoice &amp; Billing SaaS Demo | BIGCREATER65</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.5; }
+    .demo-bar { background: #0f172a; color: #e2e8f0; padding: 10px 20px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .demo-bar a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+    header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 28px 20px 60px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; }
+    .kpi-l { font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+    .kpi-v { font-size: 28px; font-weight: 800; margin-top: 6px; }
+    .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 24px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); }
+    .panel h2 { font-size: 18px; font-weight: 800; margin-bottom: 16px; }
+    .inv-row { border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 99px; cursor: pointer; }
+    .paid { background: #dcfce7; color: #15803d; }
+    .pending { background: #fef3c7; color: #b45309; }
+    label { display: block; font-size: 13px; font-weight: 700; margin: 12px 0 6px; color: #334155; }
+    input { width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 12px; font-size: 14px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn { border: none; border-radius: 10px; padding: 11px 18px; font-size: 14px; font-weight: 700; cursor: pointer; background: #2563eb; color: #fff; width: 100%; margin-top: 16px; }
+    .btn:hover { background: #1d4ed8; }
+    .calc { background: #f1f5f9; border-radius: 12px; padding: 14px; margin-top: 14px; font-size: 14px; }
+    .calc div { display: flex; justify-content: space-between; margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span>Interactive Concept Demo by <strong>BIGCREATER65</strong> — GST Invoice &amp; Billing SaaS</span>
+    <a href="https://bigcreater65-studio.github.io/website/portfolio/invoice-billing-saas/">← Back to BIGCREATER65</a>
+  </div>
+  <header>
+    <div style="font-size:20px;font-weight:800;">BILLCRAFT <span style="color:#2563eb;">PRO</span></div>
+    <span style="font-size:13px;color:#64748b;font-weight:600;">Automated 18% GST Calculator · Instant Status Tracking</span>
+  </header>
+
+  <main class="wrap">
+    <section class="kpis" id="kpis"></section>
+    <div class="grid">
+      <section class="panel">
+        <h2>Recent Invoices (Click Status to Toggle Paid/Pending)</h2>
+        <div id="invList"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Create Quick GST Invoice</h2>
+        <label for="client">Client / Business Name</label>
+        <input id="client" placeholder="e.g. Rajasthan Solar Tech Pvt Ltd" />
+        <label for="desc">Service / Line Item</label>
+        <input id="desc" placeholder="e.g. Custom Web Portal Development" />
+        <div class="row2">
+          <div>
+            <label for="qty">Quantity</label>
+            <input id="qty" type="number" min="1" value="1" oninput="updateCalc()" />
+          </div>
+          <div>
+            <label for="rate">Rate (₹)</label>
+            <input id="rate" type="number" min="100" value="25000" oninput="updateCalc()" />
+          </div>
+        </div>
+        <div class="calc" id="calc"></div>
+        <button class="btn" onclick="createInvoice()">Generate &amp; Add Invoice</button>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    let invoices = [
+      { id: 'INV-2026-101', client: 'Kiran Healthcare Clinic', desc: 'Website Redesign + SEO Setup', sub: 45000, status: 'Paid' },
+      { id: 'INV-2026-102', client: 'Vertex Logistics India', desc: 'Custom CRM Automation Phase 1', sub: 85000, status: 'Pending' },
+      { id: 'INV-2026-103', client: 'Jaipur Craft Exports', desc: 'Monthly Digital Marketing Retainer', sub: 28000, status: 'Paid' },
+    ];
+
+    function updateCalc() {
+      const qty = Math.max(1, Number(document.getElementById('qty').value || 1));
+      const rate = Math.max(0, Number(document.getElementById('rate').value || 0));
+      const sub = qty * rate;
+      const gst = Math.round(sub * 0.18);
+      document.getElementById('calc').innerHTML = `
+        <div><span>Subtotal</span><strong>₹${sub.toLocaleString('en-IN')}</strong></div>
+        <div><span>GST (18%)</span><strong>₹${gst.toLocaleString('en-IN')}</strong></div>
+        <div style="border-top:1px solid #cbd5e1;padding-top:6px;margin-top:6px;font-size:16px;"><span>Grand Total</span><strong style="color:#2563eb;">₹${(sub + gst).toLocaleString('en-IN')}</strong></div>
+      `;
+    }
+
+    function createInvoice() {
+      const client = document.getElementById('client').value.trim() || 'New B2B Client';
+      const desc = document.getElementById('desc').value.trim() || 'Software Services';
+      const qty = Math.max(1, Number(document.getElementById('qty').value || 1));
+      const rate = Math.max(100, Number(document.getElementById('rate').value || 1000));
+      invoices.unshift({ id: 'INV-2026-' + (101 + invoices.length), client, desc, sub: qty * rate, status: 'Pending' });
+      document.getElementById('client').value = '';
+      document.getElementById('desc').value = '';
+      render();
+    }
+
+    function toggle(id) {
+      const inv = invoices.find(x => x.id === id);
+      if (inv) inv.status = inv.status === 'Paid' ? 'Pending' : 'Paid';
+      render();
+    }
+
+    function render() {
+      const paidTotal = invoices.filter(i => i.status === 'Paid').reduce((a, b) => a + Math.round(b.sub * 1.18), 0);
+      const pendTotal = invoices.filter(i => i.status === 'Pending').reduce((a, b) => a + Math.round(b.sub * 1.18), 0);
+      document.getElementById('kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-l">Total Collected (Incl. GST)</div><div class="kpi-v" style="color:#16a34a;">₹${paidTotal.toLocaleString('en-IN')}</div></div>
+        <div class="kpi"><div class="kpi-l">Pending Receivables</div><div class="kpi-v" style="color:#d97706;">₹${pendTotal.toLocaleString('en-IN')}</div></div>
+        <div class="kpi"><div class="kpi-l">Total Invoices</div><div class="kpi-v" style="color:#2563eb;">${invoices.length}</div></div>
+      `;
+      document.getElementById('invList').innerHTML = invoices.map(inv => {
+        const total = Math.round(inv.sub * 1.18);
+        return `
+          <div class="inv-row">
+            <div>
+              <div style="font-weight:800;font-size:15px;">${inv.id} · ${inv.client}</div>
+              <div style="font-size:13px;color:#64748b;">${inv.desc}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <strong>₹${total.toLocaleString('en-IN')}</strong>
+              <span class="badge ${inv.status === 'Paid' ? 'paid' : 'pending'}" onclick="toggle('${inv.id}')">${inv.status}</span>
+            </div>
+          </div>`;
+      }).join('');
+      updateCalc();
+    }
+    render();
+  </script>
+</body>
+</html>
