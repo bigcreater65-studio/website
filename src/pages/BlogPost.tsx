@@ -1,11 +1,16 @@
+import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { Seo, organizationJsonLd, breadcrumbJsonLd, articleJsonLd, faqJsonLd } from '../seo/Seo'
 import { Container, Badge, Button } from '../components/ui'
 import { Breadcrumbs } from '../components/Breadcrumbs'
-import { getBlogPostBySlug, blogPosts } from '../data/blog'
+import type { BlogPost as BlogPostType } from '../data/blog'
 import { assetUrl } from '../utils/assetUrl'
 import { FinalCta } from '../sections/FinalCta'
 import NotFound from './NotFound'
+
+type FullBlogPost = BlogPostType & {
+  relatedPosts?: { slug: string; title: string; excerpt: string }[]
+}
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })
@@ -13,11 +18,50 @@ function formatDate(iso: string) {
 
 export default function BlogPost() {
   const { slug } = useParams()
-  const post = slug ? getBlogPostBySlug(slug) : undefined
+  const [post, setPost] = useState<FullBlogPost | null>(null)
+  const [status, setStatus] = useState<'loading' | 'ok' | 'notfound'>('loading')
 
-  if (!post) return <NotFound />
+  useEffect(() => {
+    if (!slug) {
+      setStatus('notfound')
+      return
+    }
+    let active = true
+    setStatus('loading')
+    fetch(assetUrl(`data/posts/${slug}.json`))
+      .then((res) => {
+        if (!res.ok) throw new Error('Not found')
+        return res.json()
+      })
+      .then((data: FullBlogPost) => {
+        if (active) {
+          setPost(data)
+          setStatus('ok')
+        }
+      })
+      .catch(() => {
+        if (active) setStatus('notfound')
+      })
+    return () => {
+      active = false
+    }
+  }, [slug])
 
-  const related = blogPosts.filter((p) => post.related.includes(p.slug))
+  if (status === 'notfound') return <NotFound />
+
+  if (status === 'loading' || !post) {
+    return (
+      <section className="bg-[var(--color-bg)] py-28">
+        <Container className="max-w-3xl">
+          <div className="h-8 w-32 animate-pulse rounded-full bg-white/10" />
+          <div className="mt-6 h-12 w-3/4 animate-pulse rounded-xl bg-white/10" />
+          <div className="mt-8 aspect-[16/9] w-full animate-pulse rounded-2xl bg-white/10" />
+        </Container>
+      </section>
+    )
+  }
+
+  const related = post.relatedPosts ?? []
 
   return (
     <>
@@ -118,7 +162,7 @@ export default function BlogPost() {
               ))}
             </div>
             <p className="mt-6 text-sm text-[var(--color-muted)]">
-              Or see <Link to="/blog/" className="text-cyan-300 hover:underline">all articles</Link>.
+              Or see <Link to="/blog/" className="text-cyan-300 hover:underline">all 1,000 articles</Link>.
             </p>
           </Container>
         </section>

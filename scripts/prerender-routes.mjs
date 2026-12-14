@@ -5,13 +5,16 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { services } from '../src/data/services.ts'
-import { blogPosts } from '../src/data/blog.ts'
 import { projects } from '../src/data/projects.ts'
 import { site } from '../src/data/site.ts'
 
 const SITE_URL = site.url
 const BASE_PATH = '/website'
 const distDir = fileURLToPath(new URL('../dist', import.meta.url))
+const postsDir = fileURLToPath(new URL('../public/data/posts', import.meta.url))
+const blogIndexPath = fileURLToPath(new URL('../public/data/blog-index.json', import.meta.url))
+const blogIndex = JSON.parse(readFileSync(blogIndexPath, 'utf-8'))
+const blogPosts = blogIndex.map((item) => JSON.parse(readFileSync(`${postsDir}/${item.slug}.json`, 'utf-8')))
 const template = readFileSync(`${distDir}/index.html`, 'utf-8')
 
 function esc(str = '') {

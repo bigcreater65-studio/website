@@ -1,36 +1,77 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Search } from 'lucide-react'
 import { Seo, organizationJsonLd, breadcrumbJsonLd } from '../seo/Seo'
 import { Container, SectionHeading, Badge } from '../components/ui'
-import { blogPosts } from '../data/blog'
 import { assetUrl } from '../utils/assetUrl'
 import { FinalCta } from '../sections/FinalCta'
 
 const PAGE_SIZE = 12
 
+type BlogIndexItem = {
+  slug: string
+  title: string
+  excerpt: string
+  date: string
+  category: string
+  tags: string[]
+  readTime: string
+}
+
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })
 }
 
+function getPageWindow(current: number, total: number): (number | 'ellipsis')[] {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1)
+  const pages: (number | 'ellipsis')[] = [1]
+  if (current > 3) pages.push('ellipsis')
+  const start = Math.max(2, current - 1)
+  const end = Math.min(total - 1, current + 1)
+  for (let i = start; i <= end; i++) pages.push(i)
+  if (current < total - 2) pages.push('ellipsis')
+  pages.push(total)
+  return pages
+}
+
 export default function BlogIndex() {
+  const [posts, setPosts] = useState<BlogIndexItem[]>([])
+  const [loading, setLoading] = useState(true)
   const [query, setQuery] = useState('')
   const [activeCategory, setActiveCategory] = useState('All')
   const [page, setPage] = useState(1)
 
-  const sorted = useMemo(() => [...blogPosts].sort((a, b) => b.date.localeCompare(a.date)), [])
+  useEffect(() => {
+    let active = true
+    fetch(assetUrl('data/blog-index.json'))
+      .then((res) => res.json())
+      .then((data: BlogIndexItem[]) => {
+        if (active) {
+          setPosts(data)
+          setLoading(false)
+        }
+      })
+      .catch(() => {
+        if (active) setLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [])
 
-  const categories = useMemo(() => {
+  const categoryCounts = useMemo(() => {
     const counts = new Map<string, number>()
-    for (const p of sorted) {
+    for (const p of posts) {
       counts.set(p.category, (counts.get(p.category) ?? 0) + 1)
     }
-    return ['All', ...Array.from(counts.keys()).sort()]
-  }, [sorted])
+    return counts
+  }, [posts])
+
+  const categories = useMemo(() => ['All', ...Array.from(categoryCounts.keys()).sort()], [categoryCounts])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return sorted.filter((post) => {
+    return posts.filter((post) => {
       if (activeCategory !== 'All' && post.category !== activeCategory) return false
       if (!q) return true
       return (
@@ -40,11 +81,13 @@ export default function BlogIndex() {
         post.tags.some((t) => t.toLowerCase().includes(q))
       )
     })
-  }, [sorted, activeCategory, query])
+  }, [posts, activeCategory, query])
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
   const currentPage = Math.min(page, totalPages)
-  const paginated = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
+  const startIdx = (currentPage - 1) * PAGE_SIZE
+  const paginated = filtered.slice(startIdx, startIdx + PAGE_SIZE)
+  const pageWindow = getPageWindow(currentPage, totalPages)
 
   const handleCategoryChange = (cat: string) => {
     setActiveCategory(cat)
@@ -60,7 +103,7 @@ export default function BlogIndex() {
     <>
       <Seo
         title="Blog & Resources"
-        description={`${blogPosts.length} practical, original articles on web development, custom software, SaaS, CRM automation, local SEO, and digital marketing for businesses in Jaipur, across India, and internationally.`}
+        description="1,000 practical articles on web development, custom software, SaaS, CRM automation, local SEO, and digital marketing for businesses in Jaipur, across India, and internationally."
         path="/blog/"
         jsonLd={[organizationJsonLd(), breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog/' }])]}
       />
@@ -68,28 +111,36 @@ export default function BlogIndex() {
       <section className="bg-[var(--color-bg)] py-20 sm:py-28">
         <Container>
           <SectionHeading
-            eyebrow={`Blog & Resources · ${blogPosts.length} Guides`}
+            eyebrow={`Blog & Resources · ${(posts.length || 1000).toLocaleString('en-IN')} Guides`}
             title="Practical reading for growing businesses."
-            description="Original, research-backed guides on web development, custom software, automation, and digital marketing — written to be genuinely useful."
+            description="Original, industry-tailored guides on web development, custom software, automation, and digital marketing — organized for fast search and discovery."
           />
 
           {/* Search & Category Filter Bar */}
-          <div className="mb-10 flex flex-col gap-4">
-            <div className="relative max-w-md">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-muted)]" />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => handleQueryChange(e.target.value)}
-                placeholder="Search articles, topics, or keywords..."
-                aria-label="Search blog articles"
-                className="w-full rounded-xl border border-white/10 bg-[var(--color-card)] py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-[var(--color-muted)] focus:border-cyan-400/50 focus:outline-none"
-              />
+          <div className="mb-8 flex flex-col gap-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="relative w-full max-w-md">
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-muted)]" />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => handleQueryChange(e.target.value)}
+                  placeholder="Search 1,000+ guides by industry, topic, or keyword..."
+                  aria-label="Search blog articles"
+                  className="w-full rounded-xl border border-white/10 bg-[var(--color-card)] py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-[var(--color-muted)] focus:border-cyan-400/50 focus:outline-none"
+                />
+              </div>
+              {!loading && filtered.length > 0 && (
+                <p className="text-xs text-[var(--color-muted)]">
+                  Showing {startIdx + 1}–{Math.min(startIdx + PAGE_SIZE, filtered.length)} of{' '}
+                  {filtered.length.toLocaleString('en-IN')} guides
+                </p>
+              )}
             </div>
 
             <div className="flex flex-wrap gap-2">
               {categories.map((cat) => {
-                const count = cat === 'All' ? sorted.length : sorted.filter((p) => p.category === cat).length
+                const count = cat === 'All' ? posts.length : (categoryCounts.get(cat) ?? 0)
                 const isActive = activeCategory === cat
                 return (
                   <button
@@ -109,7 +160,13 @@ export default function BlogIndex() {
             </div>
           </div>
 
-          {paginated.length === 0 ? (
+          {loading ? (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div key={i} className="glass-border h-80 animate-pulse rounded-2xl bg-[var(--color-card)]" />
+              ))}
+            </div>
+          ) : paginated.length === 0 ? (
             <div className="glass-border rounded-2xl bg-[var(--color-card)] p-10 text-center">
               <p className="text-base font-medium text-white">No articles matched "{query}".</p>
               <button
@@ -147,7 +204,7 @@ export default function BlogIndex() {
                     <div>
                       <Badge>{post.category}</Badge>
                     </div>
-                    <h2 className="mt-3 text-base font-semibold leading-snug text-white group-hover:text-cyan-200 transition-colors">
+                    <h2 className="mt-3 text-base font-semibold leading-snug text-white transition-colors group-hover:text-cyan-200">
                       {post.title}
                     </h2>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--color-muted)]">{post.excerpt}</p>
@@ -162,33 +219,48 @@ export default function BlogIndex() {
           )}
 
           {totalPages > 1 && (
-            <nav aria-label="Blog pagination" className="mt-12 flex items-center justify-center gap-2">
+            <nav aria-label="Blog pagination" className="mt-12 flex flex-wrap items-center justify-center gap-2">
               <button
                 type="button"
                 disabled={currentPage <= 1}
-                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                onClick={() => {
+                  setPage((p) => Math.max(1, p - 1))
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                }}
                 className="rounded-lg border border-white/10 bg-[var(--color-card)] px-3.5 py-2 text-xs font-medium text-white disabled:opacity-40"
               >
                 Previous
               </button>
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  onClick={() => setPage(n)}
-                  className={`rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors ${
-                    n === currentPage
-                      ? 'border-cyan-400/60 bg-cyan-400/15 text-cyan-200'
-                      : 'border-white/10 bg-[var(--color-card)] text-[var(--color-muted)] hover:text-white'
-                  }`}
-                >
-                  {n}
-                </button>
-              ))}
+              {pageWindow.map((item, idx) =>
+                item === 'ellipsis' ? (
+                  <span key={`e-${idx}`} className="px-2 text-xs text-[var(--color-muted)]">
+                    …
+                  </span>
+                ) : (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => {
+                      setPage(item)
+                      window.scrollTo({ top: 0, behavior: 'smooth' })
+                    }}
+                    className={`rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors ${
+                      item === currentPage
+                        ? 'border-cyan-400/60 bg-cyan-400/15 text-cyan-200'
+                        : 'border-white/10 bg-[var(--color-card)] text-[var(--color-muted)] hover:text-white'
+                    }`}
+                  >
+                    {item}
+                  </button>
+                ),
+              )}
               <button
                 type="button"
                 disabled={currentPage >= totalPages}
-                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                onClick={() => {
+                  setPage((p) => Math.min(totalPages, p + 1))
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                }}
                 className="rounded-lg border border-white/10 bg-[var(--color-card)] px-3.5 py-2 text-xs font-medium text-white disabled:opacity-40"
               >
                 Next

@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Build-generated 1,000-blog JSONs and cover SVGs (generated automatically on npm run build)
+public/data/
+public/images/blog/
