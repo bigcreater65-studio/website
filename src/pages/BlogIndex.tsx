@@ -4,6 +4,7 @@ import { Search } from 'lucide-react'
 import { Seo, organizationJsonLd, breadcrumbJsonLd } from '../seo/Seo'
 import { Container, SectionHeading, Badge } from '../components/ui'
 import { blogPosts } from '../data/blog'
+import { assetUrl } from '../utils/assetUrl'
 import { FinalCta } from '../sections/FinalCta'
 
 const PAGE_SIZE = 12
@@ -129,14 +130,31 @@ export default function BlogIndex() {
                 <Link
                   key={post.slug}
                   to={`/blog/${post.slug}/`}
-                  className="glass-border flex flex-col rounded-2xl bg-[var(--color-card)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/40"
+                  className="group glass-border flex flex-col overflow-hidden rounded-2xl bg-[var(--color-card)] transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/40"
                 >
-                  <Badge>{post.category}</Badge>
-                  <h2 className="mt-4 text-base font-semibold leading-snug text-white">{post.title}</h2>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--color-muted)]">{post.excerpt}</p>
-                  <div className="mt-5 flex items-center justify-between text-xs text-[var(--color-muted)]">
-                    <span>{formatDate(post.date)}</span>
-                    <span>{post.readTime}</span>
+                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-[#070D1B]">
+                    <img
+                      src={assetUrl(`images/blog/${post.slug}.svg`)}
+                      alt={post.title}
+                      width={1200}
+                      height={630}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <div>
+                      <Badge>{post.category}</Badge>
+                    </div>
+                    <h2 className="mt-3 text-base font-semibold leading-snug text-white group-hover:text-cyan-200 transition-colors">
+                      {post.title}
+                    </h2>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--color-muted)]">{post.excerpt}</p>
+                    <div className="mt-5 flex items-center justify-between text-xs text-[var(--color-muted)]">
+                      <span>{formatDate(post.date)}</span>
+                      <span>{post.readTime}</span>
+                    </div>
                   </div>
                 </Link>
               ))}

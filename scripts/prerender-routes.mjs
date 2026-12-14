@@ -56,9 +56,10 @@ function breadcrumbSchema(items) {
   }
 }
 
-function renderHtml({ title, description, path, ogType = 'website', jsonLd = [], bodyHtml = '' }) {
+function renderHtml({ title, description, path, ogType = 'website', image = '', jsonLd = [], bodyHtml = '' }) {
   const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`
   const canonical = `${SITE_URL}${path}`
+  const ogImage = image ? `${SITE_URL}/${image.replace(/^\//, '')}` : ''
   const ldTags = jsonLd
     .map((obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`)
     .join('\n    ')
@@ -70,9 +71,11 @@ function renderHtml({ title, description, path, ogType = 'website', jsonLd = [],
     `<meta property="og:description" content="${esc(description)}" />`,
     `<meta property="og:url" content="${esc(canonical)}" />`,
     `<meta property="og:site_name" content="${esc(site.name)}" />`,
-    `<meta name="twitter:card" content="summary" />`,
+    ogImage ? `<meta property="og:image" content="${esc(ogImage)}" />` : '',
+    `<meta name="twitter:card" content="${ogImage ? 'summary_large_image' : 'summary'}" />`,
     `<meta name="twitter:title" content="${esc(fullTitle)}" />`,
     `<meta name="twitter:description" content="${esc(description)}" />`,
+    ogImage ? `<meta name="twitter:image" content="${esc(ogImage)}" />` : '',
     ldTags,
   ]
     .filter(Boolean)
@@ -248,6 +251,7 @@ for (const post of blogPosts) {
       description: post.metaDescription,
       path,
       ogType: 'article',
+      image: `images/blog/${post.slug}.svg`,
       jsonLd: schemas,
       bodyHtml,
     }),

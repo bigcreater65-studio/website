@@ -3,6 +3,7 @@ import { Seo, organizationJsonLd, breadcrumbJsonLd, articleJsonLd, faqJsonLd } f
 import { Container, Badge, Button } from '../components/ui'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { getBlogPostBySlug, blogPosts } from '../data/blog'
+import { assetUrl } from '../utils/assetUrl'
 import { FinalCta } from '../sections/FinalCta'
 import NotFound from './NotFound'
 
@@ -24,6 +25,7 @@ export default function BlogPost() {
         title={post.title}
         description={post.metaDescription}
         path={`/blog/${post.slug}/`}
+        image={`images/blog/${post.slug}.svg`}
         jsonLd={[
           organizationJsonLd(),
           articleJsonLd(post),
@@ -48,6 +50,16 @@ export default function BlogPost() {
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             <span aria-hidden="true">&middot;</span>
             <span>{post.readTime}</span>
+          </div>
+
+          <div className="mt-7 overflow-hidden rounded-2xl border border-white/10 bg-[#070D1B]">
+            <img
+              src={assetUrl(`images/blog/${post.slug}.svg`)}
+              alt={post.title}
+              width={1200}
+              height={630}
+              className="aspect-[16/9] w-full object-cover"
+            />
           </div>
 
           <div className="mt-8 space-y-6">

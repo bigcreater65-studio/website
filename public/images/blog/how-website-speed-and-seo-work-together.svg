@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="How Website Speed, UX, and SEO Work Together to Drive Leads">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070D1B"/>
+      <stop offset="55%" stop-color="#0C1930"/>
+      <stop offset="100%" stop-color="#091326"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="78%" cy="35%" r="48%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="15%" cy="85%" r="40%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gradAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1D6FF2"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+
+  <!-- Top Accent Stripe -->
+  <rect x="0" y="0" width="1200" height="6" fill="url(#gradAccent)"/>
+
+  <!-- Left Editorial Block -->
+  <rect x="72" y="88" width="213" height="40" rx="20" fill="#1D6FF2" fill-opacity="0.18" stroke="#0EA5E9" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="96" y="114" fill="#0EA5E9" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700" letter-spacing="0.8">WEB DEVELOPMENT</text>
+
+  <text x="72" y="214" fill="#FFFFFF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="46" font-weight="800">How Website Speed, UX,</text>
+  <text x="72" y="274" fill="#FFFFFF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="46" font-weight="800">and SEO Work Together</text>
+  <text x="72" y="334" fill="#FFFFFF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="46" font-weight="800">to Drive Leads</text>
+
+  <rect x="72" y="420" width="84" height="5" rx="2.5" fill="url(#gradAccent)"/>
+  <text x="72" y="466" fill="#94A3B8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="500">#WebsiteOptimization   #TechnicalSEO</text>
+
+  <!-- Brand Footer -->
+  <text x="72" y="556" fill="#E2E8F0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700" letter-spacing="1.2">BIGCREATER65</text>
+  <text x="256" y="556" fill="#64748B" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="500">·  4 min read</text>
+
+  <!-- Right Topic Illustration -->
+  
+        <!-- Core Web Vitals Speedometer -->
+        <circle cx="890" cy="325" r="155" fill="#0F1D36" stroke="#06B6D4" stroke-opacity="0.25" stroke-width="2"/>
+        <path d="M770 350 A122 122 0 1 1 1010 350" fill="none" stroke="#1E3357" stroke-width="22" stroke-linecap="round"/>
+        <path d="M770 350 A122 122 0 1 1 998 270" fill="none" stroke="url(#gradAccent)" stroke-width="22" stroke-linecap="round"/>
+        <line x1="890" y1="325" x2="972" y2="255" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="890" cy="325" r="14" fill="#06B6D4"/>
+        <rect x="820" y="388" width="140" height="36" rx="18" fill="#10B981" fill-opacity="0.2" stroke="#34D399"/>
+        <text x="890" y="412" text-anchor="middle" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="18" font-weight="700">99 / 100</text>
+      
+</svg>
