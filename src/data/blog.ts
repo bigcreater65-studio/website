@@ -5,6 +5,8 @@ import { blogPostsClusterD } from './blogsClusterD.ts'
 import { blogPostsClusterE } from './blogsClusterE.ts'
 import { blogPostsClusterF } from './blogsClusterF.ts'
 import { blogPostsClusterG } from './blogsClusterG.ts'
+import { blogPostsClusterH } from './blogsClusterH.ts'
+import { blogPostsClusterI } from './blogsClusterI.ts'
 
 export type BlogPost = {
   slug: string
@@ -1031,6 +1033,8 @@ export const blogPosts: BlogPost[] = [
   ...blogPostsClusterE,
   ...blogPostsClusterF,
   ...blogPostsClusterG,
+  ...blogPostsClusterH,
+  ...blogPostsClusterI,
 ]
 
 export const getBlogPostBySlug = (slug: string) => blogPosts.find((p) => p.slug === slug)
