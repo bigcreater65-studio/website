@@ -1,3 +1,6 @@
+import { blogPostsClusterA } from './blogsClusterA.ts'
+import { blogPostsClusterB } from './blogsClusterB.ts'
+
 export type BlogPost = {
   slug: string
   title: string
@@ -9,10 +12,11 @@ export type BlogPost = {
   tags: string[]
   readTime: string
   sections: { heading?: string; paragraphs: string[] }[]
+  faqs?: { q: string; a: string }[]
   related: string[]
 }
 
-export const blogPosts: BlogPost[] = [
+const coreBlogPosts: BlogPost[] = [
   {
     slug: '5-signs-your-business-website-needs-a-rebuild',
     title: '5 Signs Your Business Website Needs a Rebuild',
@@ -1011,6 +1015,12 @@ export const blogPosts: BlogPost[] = [
     ],
     related: ['how-to-choose-a-software-development-company-in-jaipur', 'off-the-shelf-vs-custom-software-how-to-decide'],
   },
+]
+
+export const blogPosts: BlogPost[] = [
+  ...coreBlogPosts,
+  ...blogPostsClusterA,
+  ...blogPostsClusterB,
 ]
 
 export const getBlogPostBySlug = (slug: string) => blogPosts.find((p) => p.slug === slug)

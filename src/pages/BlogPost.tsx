@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom'
-import { Seo, organizationJsonLd, breadcrumbJsonLd, articleJsonLd } from '../seo/Seo'
+import { Seo, organizationJsonLd, breadcrumbJsonLd, articleJsonLd, faqJsonLd } from '../seo/Seo'
 import { Container, Badge, Button } from '../components/ui'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { getBlogPostBySlug, blogPosts } from '../data/blog'
@@ -32,6 +32,7 @@ export default function BlogPost() {
             { name: 'Blog', path: '/blog/' },
             { name: post.title, path: `/blog/${post.slug}/` },
           ]),
+          ...(post.faqs && post.faqs.length > 0 ? [faqJsonLd(post.faqs)] : []),
         ]}
       />
 
@@ -61,6 +62,20 @@ export default function BlogPost() {
               </div>
             ))}
           </div>
+
+          {post.faqs && post.faqs.length > 0 && (
+            <section className="mt-10 rounded-2xl border border-white/10 bg-[var(--color-card)] p-6">
+              <h2 className="text-lg font-semibold text-white">Frequently Asked Questions</h2>
+              <div className="mt-4 space-y-4">
+                {post.faqs.map((item, idx) => (
+                  <div key={idx}>
+                    <h3 className="text-sm font-semibold text-cyan-300">{item.q}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-[var(--color-muted)]">{item.a}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
 
           <div className="mt-6 flex flex-wrap gap-2">
             {post.tags.map((tag) => (
