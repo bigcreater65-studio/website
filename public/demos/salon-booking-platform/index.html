@@ -3,66 +3,87 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VELVET &amp; CO. STUDIO — Salon &amp; Spa Booking Demo | BIGCREATER65</title>
+  <title>VELVET &amp; CO. STUDIO — Advanced Salon &amp; Spa Booking | BIGCREATER65</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; background: #faf9f7; color: #1c1917; line-height: 1.5; }
     .demo-bar { background: #1c1917; color: #f5f5f4; padding: 10px 20px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
     .demo-bar a { color: #fbbf24; text-decoration: none; font-weight: 600; }
-    header { background: #fff; border-bottom: 1px solid #e7e5e4; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; }
+    header { background: #fff; border-bottom: 1px solid #e7e5e4; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 20; }
     .brand { font-size: 20px; font-weight: 800; letter-spacing: 1.5px; }
-    .hero { max-width: 1120px; margin: 0 auto; padding: 40px 20px 20px; display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 28px; align-items: start; }
-    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
-    h1 { font-size: 36px; font-weight: 800; line-height: 1.15; letter-spacing: -0.6px; }
-    .sub { color: #57534e; margin-top: 10px; font-size: 16px; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 24px 0 18px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 28px; align-items: start; }
+    @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+    h1 { font-size: 34px; font-weight: 800; line-height: 1.15; letter-spacing: -0.5px; }
+    .sub { color: #57534e; margin-top: 8px; font-size: 15px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 16px; }
     .tab { border: 1px solid #d6d3d1; background: #fff; padding: 8px 16px; border-radius: 99px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .tab.active { background: #1c1917; color: #fff; border-color: #1c1917; }
-    .svc-card { background: #fff; border: 1.5px solid #e7e5e4; border-radius: 16px; padding: 18px 20px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 14px; cursor: pointer; transition: 0.15s; }
-    .svc-card.selected { border-color: #d97706; background: #fffbeb; }
-    .price { font-size: 18px; font-weight: 800; color: #b45309; }
-    .booking { background: #fff; border: 1px solid #e7e5e4; border-radius: 20px; padding: 26px; box-shadow: 0 12px 32px rgba(28,25,23,0.06); position: sticky; top: 20px; }
-    .booking h2 { font-size: 20px; font-weight: 800; margin-bottom: 16px; }
-    label { display: block; font-size: 13px; font-weight: 700; margin: 14px 0 6px; color: #44403c; }
-    input, select { width: 100%; padding: 10px 14px; border: 1px solid #d6d3d1; border-radius: 10px; font-size: 14px; }
+    .svc-card { background: #fff; border: 1.5px solid #e7e5e4; border-radius: 16px; padding: 18px 20px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 14px; transition: 0.15s; }
+    .svc-card.in-cart { border-color: #d97706; background: #fffbeb; }
+    .btn { border: none; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-dark { background: #1c1917; color: #fff; }
+    .btn-dark:hover { background: #d97706; }
+    .btn-amber { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .btn-soft { background: #f5f5f4; color: #1c1917; border: 1px solid #e7e5e4; }
+    .stylist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 26px; }
+    @media (max-width: 640px) { .stylist-grid { grid-template-columns: 1fr; } }
+    .stylist { background: #fff; border: 1.5px solid #e7e5e4; border-radius: 14px; padding: 14px; cursor: pointer; }
+    .stylist.active { border-color: #d97706; background: #fffbeb; }
+    .booking { background: #fff; border: 1px solid #e7e5e4; border-radius: 20px; padding: 24px; box-shadow: 0 12px 32px rgba(28,25,23,0.06); position: sticky; top: 82px; }
+    label { display: block; font-size: 12px; font-weight: 700; margin: 12px 0 5px; color: #44403c; text-transform: uppercase; letter-spacing: 0.5px; }
+    input { width: 100%; padding: 10px 13px; border: 1px solid #d6d3d1; border-radius: 10px; font-size: 14px; }
     .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .slot { border: 1px solid #d6d3d1; background: #fff; padding: 9px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .slot { border: 1px solid #d6d3d1; background: #fff; padding: 8px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .slot.active { background: #d97706; color: #fff; border-color: #d97706; }
-    .submit-btn { width: 100%; margin-top: 20px; background: #1c1917; color: #fff; border: none; border-radius: 12px; padding: 14px; font-size: 15px; font-weight: 800; cursor: pointer; }
-    .submit-btn:hover { background: #d97706; }
-    .confirm { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 14px; padding: 18px; margin-top: 16px; color: #166534; font-size: 14px; }
-    .err { color: #dc2626; font-size: 13px; margin-top: 8px; }
+    .promo-row { display: flex; gap: 8px; margin-top: 12px; }
+    .summary-box { background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 14px; padding: 14px; margin-top: 14px; font-size: 14px; }
+    .summary-line { display: flex; justify-content: space-between; margin-bottom: 5px; }
+    .appt-card { background: #fff; border: 1px solid #e7e5e4; border-radius: 14px; padding: 14px 16px; margin-top: 10px; font-size: 13px; }
+    .muted { color: #78716c; font-size: 13px; }
   </style>
 </head>
 <body>
   <div class="demo-bar">
-    <span>Interactive Concept Demo by <strong>BIGCREATER65</strong> — Salon &amp; Spa Appointment Booking</span>
+    <span>Advanced Interactive Concept Demo by <strong>BIGCREATER65</strong> — Multi-Service Salon Booking &amp; Loyalty</span>
     <a href="https://bigcreater65-studio.github.io/website/portfolio/salon-booking-platform/">← Back to BIGCREATER65</a>
   </div>
   <header>
     <div class="brand">VELVET &amp; CO. STUDIO</div>
-    <span style="font-size:13px;font-weight:600;color:#78716c;">C-Scheme, Jaipur · Open 10 AM – 8 PM</span>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <span class="muted">Use promo <strong>WELCOME15</strong> or <strong>GLOW500</strong></span>
+      <button class="btn btn-amber" onclick="toggleMyBookings()">My Bookings (<span id="bkCount">0</span>)</button>
+    </div>
   </header>
 
-  <main class="hero">
+  <main class="wrap">
     <section>
-      <h1>Luxury Hair, Skin &amp; Spa — Booked in 30 Seconds.</h1>
-      <p class="sub">Select a treatment below, pick your preferred stylist and time slot, and receive instant confirmation.</p>
+      <h1>Build Your Custom Salon Session &amp; Book Instantly.</h1>
+      <p class="sub">Combine multiple hair, skin &amp; spa treatments, pick your specialist, apply promo codes, and manage appointments anytime.</p>
+
+      <h2 style="font-size:15px;font-weight:800;margin-top:24px;text-transform:uppercase;letter-spacing:0.7px;color:#78716c;">1. Choose Specialist</h2>
+      <div class="stylist-grid" id="stylistGrid"></div>
+
+      <h2 style="font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:0.7px;color:#78716c;">2. Add Treatments (Multi-Select Combo)</h2>
       <div class="tabs" id="tabs"></div>
       <div id="services"></div>
+
+      <div id="myBookingsPanel" style="display:none;margin-top:28px;">
+        <h2 style="font-size:18px;font-weight:800;margin-bottom:8px;">Your Saved Appointments</h2>
+        <div id="bookingsList"></div>
+      </div>
     </section>
 
     <aside class="booking">
-      <h2>Book Your Appointment</h2>
-      <div id="selectedSummary" style="background:#fafaf9;border:1px solid #e7e5e4;border-radius:12px;padding:12px 14px;font-size:14px;"></div>
+      <h2 style="font-size:20px;font-weight:800;margin-bottom:10px;">Appointment Cart</h2>
+      <div id="cartItems"></div>
 
-      <label for="stylist">Preferred Specialist</label>
-      <select id="stylist">
-        <option>Any Available Specialist</option>
-        <option>Meera Kapoor — Senior Hair Director</option>
-        <option>Rohan Verma — Skin &amp; Spa Lead</option>
-        <option>Ananya Jain — Bridal &amp; Makeup</option>
-      </select>
+      <div class="promo-row">
+        <input id="promoInput" placeholder="Promo code (WELCOME15 / GLOW500)" />
+        <button class="btn btn-soft" onclick="applyPromo()">Apply</button>
+      </div>
+      <div id="promoMsg" style="font-size:12px;margin-top:5px;color:#15803d;font-weight:700;"></div>
+
+      <div class="summary-box" id="summaryBox"></div>
 
       <label for="date">Appointment Date</label>
       <input id="date" type="date" />
@@ -70,72 +91,167 @@
       <label>Available Time Slots</label>
       <div class="slots" id="slots"></div>
 
-      <label for="cname">Your Name</label>
-      <input id="cname" type="text" placeholder="e.g. Priya Sharma" />
+      <label for="cname">Full Name</label>
+      <input id="cname" placeholder="e.g. Priya Sharma" />
+      <label for="cphone">WhatsApp Number (for reminders)</label>
+      <input id="cphone" placeholder="e.g. +91 98290 XXXXX" />
 
-      <div id="err" class="err"></div>
-      <button class="submit-btn" onclick="bookNow()">Confirm Demo Booking</button>
-      <div id="confirmBox"></div>
+      <div id="err" style="color:#dc2626;font-size:13px;margin-top:8px;"></div>
+      <button class="btn btn-dark" style="width:100%;margin-top:16px;padding:13px;font-size:15px;" onclick="confirmBooking()">Confirm Appointment</button>
     </aside>
   </main>
 
   <script>
+    const specialists = [
+      { id: 'meera', name: 'Meera Kapoor', role: 'Senior Hair Director', rating: '4.9 ★', exp: '8 yrs' },
+      { id: 'rohan', name: 'Rohan Verma', role: 'Skin & Spa Lead', rating: '4.8 ★', exp: '6 yrs' },
+      { id: 'ananya', name: 'Ananya Jain', role: 'Bridal & Makeup', rating: '5.0 ★', exp: '9 yrs' },
+    ];
     const catalog = [
-      { id: 1, cat: 'Hair', name: 'Signature Haircut & Blowdry', dur: '45 mins', price: 1200 },
-      { id: 2, cat: 'Hair', name: 'Keratin Smooth Therapy', dur: '90 mins', price: 4500 },
-      { id: 3, cat: 'Skin', name: 'Hydra-Glow Facial', dur: '60 mins', price: 2400 },
-      { id: 4, cat: 'Spa', name: 'Aromatherapy Deep Massage', dur: '60 mins', price: 2800 },
-      { id: 5, cat: 'Bridal', name: 'HD Bridal Makeup Trial', dur: '90 mins', price: 5500 },
+      { id: 1, cat: 'Hair', name: 'Signature Haircut & Blowdry', dur: 45, price: 1200 },
+      { id: 2, cat: 'Hair', name: 'Keratin Smooth Therapy', dur: 90, price: 4500 },
+      { id: 3, cat: 'Hair', name: 'Balayage Color Gloss', dur: 75, price: 3600 },
+      { id: 4, cat: 'Skin', name: 'Hydra-Glow Facial', dur: 60, price: 2400 },
+      { id: 5, cat: 'Skin', name: 'Vitamin-C Brightening Peel', dur: 45, price: 1900 },
+      { id: 6, cat: 'Spa', name: 'Aromatherapy Deep Massage', dur: 60, price: 2800 },
+      { id: 7, cat: 'Bridal', name: 'HD Bridal Makeup Trial', dur: 90, price: 5500 },
     ];
     const times = ['10:30 AM', '12:00 PM', '2:00 PM', '3:30 PM', '5:00 PM', '6:30 PM'];
     let activeCat = 'All';
-    let selectedId = 1;
+    let selectedSpec = 'meera';
+    let cartIds = [1, 4];
     let selectedSlot = '12:00 PM';
+    let appliedPromo = '';
+    let bookings = JSON.parse(localStorage.getItem('vc_bookings') || '[]');
 
     const today = new Date().toISOString().split('T')[0];
     document.getElementById('date').value = today;
 
+    function toggleService(id) {
+      if (cartIds.includes(id)) cartIds = cartIds.filter(x => x !== id);
+      else cartIds.push(id);
+      render();
+    }
+
+    function applyPromo() {
+      const code = document.getElementById('promoInput').value.trim().toUpperCase();
+      const msg = document.getElementById('promoMsg');
+      if (code === 'WELCOME15' || code === 'GLOW500') {
+        appliedPromo = code;
+        msg.style.color = '#15803d';
+        msg.textContent = code === 'WELCOME15' ? '✓ 15% Welcome discount applied!' : '✓ ₹500 flat discount applied!';
+      } else {
+        appliedPromo = '';
+        msg.style.color = '#dc2626';
+        msg.textContent = 'Invalid code. Try WELCOME15 or GLOW500.';
+      }
+      render();
+    }
+
+    function calcTotals() {
+      const items = catalog.filter(s => cartIds.includes(s.id));
+      const sub = items.reduce((a, b) => a + b.price, 0);
+      const dur = items.reduce((a, b) => a + b.dur, 0);
+      let disc = 0;
+      if (appliedPromo === 'WELCOME15') disc = Math.round(sub * 0.15);
+      if (appliedPromo === 'GLOW500' && sub >= 1500) disc = 500;
+      return { items, sub, dur, disc, total: Math.max(0, sub - disc) };
+    }
+
+    function confirmBooking() {
+      const err = document.getElementById('err');
+      err.textContent = '';
+      const name = document.getElementById('cname').value.trim();
+      const date = document.getElementById('date').value;
+      const { items, dur, total } = calcTotals();
+      if (items.length === 0) { err.textContent = 'Please add at least one treatment.'; return; }
+      if (!date || date < today) { err.textContent = 'Please select today or a future date.'; return; }
+      if (!name) { err.textContent = 'Please enter your name.'; return; }
+      const spec = specialists.find(s => s.id === selectedSpec);
+      const bk = {
+        ref: 'VC-' + Math.floor(1000 + Math.random() * 9000),
+        name, date, slot: selectedSlot, specialist: spec.name,
+        services: items.map(i => i.name), dur, total, status: 'Confirmed'
+      };
+      bookings.unshift(bk);
+      localStorage.setItem('vc_bookings', JSON.stringify(bookings));
+      document.getElementById('myBookingsPanel').style.display = 'block';
+      document.getElementById('cname').value = '';
+      render();
+      alert(`Booking ${bk.ref} Confirmed for ${name} on ${date} at ${selectedSlot}!`);
+    }
+
+    function cancelBooking(ref) {
+      const b = bookings.find(x => x.ref === ref);
+      if (b) b.status = 'Cancelled';
+      localStorage.setItem('vc_bookings', JSON.stringify(bookings));
+      render();
+    }
+
+    function toggleMyBookings() {
+      const p = document.getElementById('myBookingsPanel');
+      p.style.display = p.style.display === 'none' ? 'block' : 'none';
+    }
+
     function render() {
-      const cats = ['All', 'Hair', 'Skin', 'Spa', 'Bridal'];
-      document.getElementById('tabs').innerHTML = cats.map(c =>
+      document.getElementById('bkCount').textContent = bookings.filter(b => b.status === 'Confirmed').length;
+      document.getElementById('stylistGrid').innerHTML = specialists.map(s => `
+        <div class="stylist ${s.id === selectedSpec ? 'active' : ''}" onclick="selectedSpec='${s.id}';render()">
+          <div style="font-weight:800;font-size:15px;">${s.name}</div>
+          <div class="muted">${s.role}</div>
+          <div style="margin-top:6px;font-size:12px;font-weight:700;color:#b45309;">${s.rating} · ${s.exp}</div>
+        </div>`).join('');
+
+      document.getElementById('tabs').innerHTML = ['All','Hair','Skin','Spa','Bridal'].map(c =>
         `<button class="tab ${c === activeCat ? 'active' : ''}" onclick="activeCat='${c}';render()">${c}</button>`
       ).join('');
 
       const list = activeCat === 'All' ? catalog : catalog.filter(x => x.cat === activeCat);
-      document.getElementById('services').innerHTML = list.map(s => `
-        <div class="svc-card ${s.id === selectedId ? 'selected' : ''}" onclick="selectedId=${s.id};render()">
-          <div>
-            <div style="font-weight:800;font-size:16px;">${s.name}</div>
-            <div style="font-size:13px;color:#78716c;margin-top:2px;">${s.cat} · ${s.dur}</div>
-          </div>
-          <div class="price">₹${s.price.toLocaleString('en-IN')}</div>
-        </div>
-      `).join('');
+      document.getElementById('services').innerHTML = list.map(s => {
+        const added = cartIds.includes(s.id);
+        return `
+          <div class="svc-card ${added ? 'in-cart' : ''}">
+            <div>
+              <div style="font-weight:800;font-size:15px;">${s.name}</div>
+              <div class="muted">${s.cat} · ${s.dur} mins</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;">
+              <strong style="font-size:17px;color:#b45309;">₹${s.price.toLocaleString('en-IN')}</strong>
+              <button class="btn ${added ? 'btn-amber' : 'btn-dark'}" onclick="toggleService(${s.id})">${added ? '✓ Added' : '+ Add'}</button>
+            </div>
+          </div>`;
+      }).join('');
 
-      const sel = catalog.find(x => x.id === selectedId);
-      document.getElementById('selectedSummary').innerHTML =
-        `<strong>${sel.name}</strong><div style="color:#78716c;margin-top:2px;">${sel.dur} · <strong>₹${sel.price.toLocaleString('en-IN')}</strong></div>`;
+      const { items, sub, dur, disc, total } = calcTotals();
+      document.getElementById('cartItems').innerHTML = items.length === 0
+        ? '<p class="muted">No treatments selected yet.</p>'
+        : items.map(i => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f5f5f4;font-size:13px;"><span>${i.name} (${i.dur}m)</span><strong>₹${i.price.toLocaleString('en-IN')}</strong></div>`).join('');
+
+      document.getElementById('summaryBox').innerHTML = `
+        <div class="summary-line"><span>Total Duration</span><strong>${dur} mins</strong></div>
+        <div class="summary-line"><span>Subtotal</span><strong>₹${sub.toLocaleString('en-IN')}</strong></div>
+        ${disc > 0 ? `<div class="summary-line" style="color:#15803d;"><span>Promo (${appliedPromo})</span><strong>−₹${disc.toLocaleString('en-IN')}</strong></div>` : ''}
+        <div class="summary-line" style="border-top:1px solid #e7e5e4;padding-top:8px;margin-top:6px;font-size:16px;"><span>Payable at Studio</span><strong style="color:#b45309;">₹${total.toLocaleString('en-IN')}</strong></div>
+      `;
 
       document.getElementById('slots').innerHTML = times.map(t =>
         `<button type="button" class="slot ${t === selectedSlot ? 'active' : ''}" onclick="selectedSlot='${t}';render()">${t}</button>`
       ).join('');
-    }
 
-    function bookNow() {
-      const name = document.getElementById('cname').value.trim();
-      const date = document.getElementById('date').value;
-      const stylist = document.getElementById('stylist').value;
-      const err = document.getElementById('err');
-      err.textContent = '';
-      if (!date || date < today) { err.textContent = 'Please select today or a future date.'; return; }
-      if (!name) { err.textContent = 'Please enter your name to confirm the demo booking.'; return; }
-      const sel = catalog.find(x => x.id === selectedId);
-      document.getElementById('confirmBox').innerHTML = `
-        <div class="confirm">
-          <strong>✓ Booking Confirmed (Demo)</strong><br/>
-          ${name} — <strong>${sel.name}</strong><br/>
-          ${date} at ${selectedSlot} with ${stylist}.
-        </div>`;
+      document.getElementById('bookingsList').innerHTML = bookings.length === 0
+        ? '<p class="muted">No bookings saved yet.</p>'
+        : bookings.map(b => `
+          <div class="appt-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${b.ref} · ${b.name}</strong>
+              <span style="font-weight:800;color:${b.status==='Confirmed'?'#15803d':'#dc2626'};">${b.status}</span>
+            </div>
+            <div class="muted" style="margin-top:4px;">${b.services.join(', ')} · ${b.date} at ${b.slot} with ${b.specialist}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+              <strong>₹${b.total.toLocaleString('en-IN')} (${b.dur} mins)</strong>
+              ${b.status === 'Confirmed' ? `<button class="btn btn-soft" style="padding:5px 10px;font-size:12px;" onclick="cancelBooking('${b.ref}')">Cancel</button>` : ''}
+            </div>
+          </div>`).join('');
     }
     render();
   </script>

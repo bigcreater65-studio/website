@@ -3,135 +3,284 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BILLCRAFT PRO — GST Invoice &amp; Billing SaaS Demo | BIGCREATER65</title>
+  <title>BILLCRAFT PRO — Advanced GST Invoice &amp; Billing SaaS | BIGCREATER65</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.5; }
     .demo-bar { background: #0f172a; color: #e2e8f0; padding: 10px 20px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
     .demo-bar a { color: #38bdf8; text-decoration: none; font-weight: 600; }
-    header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; }
-    .wrap { max-width: 1160px; margin: 0 auto; padding: 28px 20px 60px; }
+    header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 20; }
+    .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-tab { border: 1px solid transparent; background: transparent; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; color: #475569; cursor: pointer; }
+    .nav-tab.active { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 26px 20px 64px; }
     .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 24px; }
-    .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; }
-    .kpi-l { font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; }
-    .kpi-v { font-size: 28px; font-weight: 800; margin-top: 6px; }
-    .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; align-items: start; }
-    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
-    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 24px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); }
-    .panel h2 { font-size: 18px; font-weight: 800; margin-bottom: 16px; }
-    .inv-row { border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .badge { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 99px; cursor: pointer; }
+    .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px 20px; }
+    .kpi-l { font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.6px; }
+    .kpi-v { font-size: 27px; font-weight: 900; margin-top: 6px; }
+    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 24px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); margin-bottom: 20px; }
+    .grid2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: start; }
+    @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+    .btn { border: none; border-radius: 10px; padding: 9px 15px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-soft { background: #f1f5f9; color: #0f172a; border: 1px solid #e2e8f0; }
+    .btn-danger { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    input, select { border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 12px; font-size: 14px; background: #fff; color: #0f172a; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin: 10px 0 4px; }
+    .badge { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 99px; cursor: pointer; display: inline-block; }
     .paid { background: #dcfce7; color: #15803d; }
     .pending { background: #fef3c7; color: #b45309; }
-    label { display: block; font-size: 13px; font-weight: 700; margin: 12px 0 6px; color: #334155; }
-    input { width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 12px; font-size: 14px; }
-    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .btn { border: none; border-radius: 10px; padding: 11px 18px; font-size: 14px; font-weight: 700; cursor: pointer; background: #2563eb; color: #fff; width: 100%; margin-top: 16px; }
-    .btn:hover { background: #1d4ed8; }
-    .calc { background: #f1f5f9; border-radius: 12px; padding: 14px; margin-top: 14px; font-size: 14px; }
-    .calc div { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .overdue { background: #fee2e2; color: #b91c1c; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; font-size: 11px; font-weight: 800; text-transform: uppercase; color: #64748b; padding: 10px; border-bottom: 1px solid #e2e8f0; }
+    td { padding: 13px 10px; border-bottom: 1px solid #f1f5f9; }
+    .line-item { display: grid; grid-template-columns: 2fr 0.7fr 1fr auto; gap: 8px; margin-bottom: 8px; }
+    .preview { border: 2px solid #e2e8f0; border-radius: 16px; padding: 24px; background: #ffffff; }
+    .muted { color: #64748b; font-size: 13px; }
+    @media print { .demo-bar, header, .kpis, .no-print { display: none !important; } .wrap { padding: 0; } }
   </style>
 </head>
 <body>
   <div class="demo-bar">
-    <span>Interactive Concept Demo by <strong>BIGCREATER65</strong> — GST Invoice &amp; Billing SaaS</span>
+    <span>Advanced Interactive Concept Demo by <strong>BIGCREATER65</strong> — Multi-Item GST Invoicing &amp; Tax Ledger</span>
     <a href="https://bigcreater65-studio.github.io/website/portfolio/invoice-billing-saas/">← Back to BIGCREATER65</a>
   </div>
   <header>
-    <div style="font-size:20px;font-weight:800;">BILLCRAFT <span style="color:#2563eb;">PRO</span></div>
-    <span style="font-size:13px;color:#64748b;font-weight:600;">Automated 18% GST Calculator · Instant Status Tracking</span>
+    <div style="font-size:20px;font-weight:900;">BILLCRAFT <span style="color:#2563eb;">PRO</span></div>
+    <nav class="nav-tabs" id="navTabs"></nav>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-soft" onclick="exportCSV()">Export Ledger CSV</button>
+      <button class="btn btn-primary" onclick="activeTab='builder';render()">+ New GST Invoice</button>
+    </div>
   </header>
 
   <main class="wrap">
     <section class="kpis" id="kpis"></section>
-    <div class="grid">
-      <section class="panel">
-        <h2>Recent Invoices (Click Status to Toggle Paid/Pending)</h2>
-        <div id="invList"></div>
-      </section>
-
-      <section class="panel">
-        <h2>Create Quick GST Invoice</h2>
-        <label for="client">Client / Business Name</label>
-        <input id="client" placeholder="e.g. Rajasthan Solar Tech Pvt Ltd" />
-        <label for="desc">Service / Line Item</label>
-        <input id="desc" placeholder="e.g. Custom Web Portal Development" />
-        <div class="row2">
-          <div>
-            <label for="qty">Quantity</label>
-            <input id="qty" type="number" min="1" value="1" oninput="updateCalc()" />
-          </div>
-          <div>
-            <label for="rate">Rate (₹)</label>
-            <input id="rate" type="number" min="100" value="25000" oninput="updateCalc()" />
-          </div>
-        </div>
-        <div class="calc" id="calc"></div>
-        <button class="btn" onclick="createInvoice()">Generate &amp; Add Invoice</button>
-      </section>
-    </div>
+    <div id="viewRoot"></div>
   </main>
 
   <script>
-    let invoices = [
-      { id: 'INV-2026-101', client: 'Kiran Healthcare Clinic', desc: 'Website Redesign + SEO Setup', sub: 45000, status: 'Paid' },
-      { id: 'INV-2026-102', client: 'Vertex Logistics India', desc: 'Custom CRM Automation Phase 1', sub: 85000, status: 'Pending' },
-      { id: 'INV-2026-103', client: 'Jaipur Craft Exports', desc: 'Monthly Digital Marketing Retainer', sub: 28000, status: 'Paid' },
+    const initInvoices = [
+      { id: 'INV-2026-101', client: 'Kiran Healthcare Clinic', gstin: '08AAACK1234F1Z5', taxType: 'CGST+SGST', gstRate: 18, discount: 0, status: 'Paid', due: '10 Dec 2026', items: [{ desc: 'Website Redesign + Mobile UX', qty: 1, rate: 35000 }, { desc: 'Local SEO & Schema Setup', qty: 1, rate: 10000 }] },
+      { id: 'INV-2026-102', client: 'Vertex Logistics Pvt Ltd', gstin: '27AABCV8901K1Z2', taxType: 'IGST', gstRate: 18, discount: 5, status: 'Pending', due: '22 Dec 2026', items: [{ desc: 'Custom CRM Pipeline Module', qty: 1, rate: 65000 }, { desc: 'WhatsApp API Integration', qty: 1, rate: 20000 }] },
+      { id: 'INV-2026-103', client: 'Jaipur Craft Exports', gstin: '08AADCJ5521L1Z9', taxType: 'CGST+SGST', gstRate: 18, discount: 0, status: 'Overdue', due: '05 Dec 2026', items: [{ desc: 'Monthly Digital Marketing Retainer', qty: 1, rate: 28000 }] },
     ];
 
-    function updateCalc() {
-      const qty = Math.max(1, Number(document.getElementById('qty').value || 1));
-      const rate = Math.max(0, Number(document.getElementById('rate').value || 0));
-      const sub = qty * rate;
-      const gst = Math.round(sub * 0.18);
-      document.getElementById('calc').innerHTML = `
-        <div><span>Subtotal</span><strong>₹${sub.toLocaleString('en-IN')}</strong></div>
-        <div><span>GST (18%)</span><strong>₹${gst.toLocaleString('en-IN')}</strong></div>
-        <div style="border-top:1px solid #cbd5e1;padding-top:6px;margin-top:6px;font-size:16px;"><span>Grand Total</span><strong style="color:#2563eb;">₹${(sub + gst).toLocaleString('en-IN')}</strong></div>
-      `;
+    let invoices = JSON.parse(localStorage.getItem('bc_invoices') || 'null') || initInvoices;
+    let activeTab = 'ledger';
+    let filterStatus = 'All';
+    let searchQ = '';
+    let draft = {
+      client: 'Rajasthan Solar Tech Pvt Ltd',
+      gstin: '08AABCR4412M1Z1',
+      taxType: 'CGST+SGST',
+      gstRate: 18,
+      discount: 0,
+      due: '28 Dec 2026',
+      items: [
+        { desc: 'Custom Web Application Sprint 1', qty: 1, rate: 40000 },
+        { desc: 'Cloud Hosting & Database Setup', qty: 1, rate: 8000 },
+      ],
+    };
+
+    function persist() { localStorage.setItem('bc_invoices', JSON.stringify(invoices)); }
+
+    function calcInv(inv) {
+      const sub = inv.items.reduce((a, it) => a + it.qty * it.rate, 0);
+      const discAmt = Math.round(sub * ((inv.discount || 0) / 100));
+      const taxable = Math.max(0, sub - discAmt);
+      const tax = Math.round(taxable * (inv.gstRate / 100));
+      return { sub, discAmt, taxable, tax, total: taxable + tax };
     }
 
-    function createInvoice() {
-      const client = document.getElementById('client').value.trim() || 'New B2B Client';
-      const desc = document.getElementById('desc').value.trim() || 'Software Services';
-      const qty = Math.max(1, Number(document.getElementById('qty').value || 1));
-      const rate = Math.max(100, Number(document.getElementById('rate').value || 1000));
-      invoices.unshift({ id: 'INV-2026-' + (101 + invoices.length), client, desc, sub: qty * rate, status: 'Pending' });
-      document.getElementById('client').value = '';
-      document.getElementById('desc').value = '';
-      render();
-    }
-
-    function toggle(id) {
+    function cycleStatus(id) {
       const inv = invoices.find(x => x.id === id);
-      if (inv) inv.status = inv.status === 'Paid' ? 'Pending' : 'Paid';
+      if (!inv) return;
+      inv.status = inv.status === 'Pending' ? 'Paid' : inv.status === 'Paid' ? 'Overdue' : 'Pending';
+      persist(); render();
+    }
+
+    function deleteInv(id) {
+      invoices = invoices.filter(x => x.id !== id);
+      persist(); render();
+    }
+
+    function duplicateInv(id) {
+      const orig = invoices.find(x => x.id === id);
+      if (!orig) return;
+      const copy = JSON.parse(JSON.stringify(orig));
+      copy.id = 'INV-2026-' + (101 + invoices.length);
+      copy.status = 'Pending';
+      invoices.unshift(copy);
+      persist(); render();
+    }
+
+    function addDraftLine() {
+      draft.items.push({ desc: 'Consulting / Support', qty: 1, rate: 5000 });
       render();
+    }
+    function removeDraftLine(i) {
+      if (draft.items.length > 1) draft.items.splice(i, 1);
+      render();
+    }
+    function saveDraftInvoice() {
+      const inv = JSON.parse(JSON.stringify(draft));
+      inv.id = 'INV-2026-' + (101 + invoices.length);
+      inv.status = 'Pending';
+      invoices.unshift(inv);
+      persist();
+      activeTab = 'ledger';
+      render();
+    }
+
+    function exportCSV() {
+      const rows = [['InvoiceID','Client','GSTIN','TaxType','GSTRate','Status','TotalINR'], ...invoices.map(i => [i.id, i.client, i.gstin, i.taxType, i.gstRate + '%', i.status, calcInv(i).total])];
+      const a = document.createElement('a');
+      a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(rows.map(r => r.join(',')).join('\n'));
+      a.download = 'billcraft-gst-ledger.csv';
+      a.click();
     }
 
     function render() {
-      const paidTotal = invoices.filter(i => i.status === 'Paid').reduce((a, b) => a + Math.round(b.sub * 1.18), 0);
-      const pendTotal = invoices.filter(i => i.status === 'Pending').reduce((a, b) => a + Math.round(b.sub * 1.18), 0);
+      const tabs = [
+        ['ledger', `Invoices Ledger (${invoices.length})`],
+        ['builder', 'Invoice Builder & PDF Preview'],
+        ['clients', 'Clients & Tax Summary'],
+      ];
+      document.getElementById('navTabs').innerHTML = tabs.map(([id, l]) =>
+        `<button class="nav-tab ${activeTab === id ? 'active' : ''}" onclick="activeTab='${id}';render()">${l}</button>`
+      ).join('');
+
+      let paid = 0, pend = 0, over = 0, gstTotal = 0;
+      invoices.forEach(i => {
+        const c = calcInv(i);
+        gstTotal += c.tax;
+        if (i.status === 'Paid') paid += c.total;
+        else if (i.status === 'Pending') pend += c.total;
+        else over += c.total;
+      });
+
       document.getElementById('kpis').innerHTML = `
-        <div class="kpi"><div class="kpi-l">Total Collected (Incl. GST)</div><div class="kpi-v" style="color:#16a34a;">₹${paidTotal.toLocaleString('en-IN')}</div></div>
-        <div class="kpi"><div class="kpi-l">Pending Receivables</div><div class="kpi-v" style="color:#d97706;">₹${pendTotal.toLocaleString('en-IN')}</div></div>
-        <div class="kpi"><div class="kpi-l">Total Invoices</div><div class="kpi-v" style="color:#2563eb;">${invoices.length}</div></div>
+        <div class="kpi"><div class="kpi-l">Collected Revenue</div><div class="kpi-v" style="color:#16a34a;">₹${paid.toLocaleString('en-IN')}</div></div>
+        <div class="kpi"><div class="kpi-l">Pending Receivables</div><div class="kpi-v" style="color:#d97706;">₹${pend.toLocaleString('en-IN')}</div></div>
+        <div class="kpi"><div class="kpi-l">Overdue Amount</div><div class="kpi-v" style="color:#dc2626;">₹${over.toLocaleString('en-IN')}</div></div>
+        <div class="kpi"><div class="kpi-l">Total GST Output</div><div class="kpi-v" style="color:#2563eb;">₹${gstTotal.toLocaleString('en-IN')}</div></div>
       `;
-      document.getElementById('invList').innerHTML = invoices.map(inv => {
-        const total = Math.round(inv.sub * 1.18);
-        return `
-          <div class="inv-row">
-            <div>
-              <div style="font-weight:800;font-size:15px;">${inv.id} · ${inv.client}</div>
-              <div style="font-size:13px;color:#64748b;">${inv.desc}</div>
+
+      const root = document.getElementById('viewRoot');
+      if (activeTab === 'ledger') {
+        const list = invoices.filter(i => (filterStatus === 'All' || i.status === filterStatus) && (i.client.toLowerCase().includes(searchQ) || i.id.toLowerCase().includes(searchQ)));
+        root.innerHTML = `
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+              <input value="${searchQ}" placeholder="Search invoice # or client..." oninput="searchQ=this.value.toLowerCase();render()" style="flex:1;min-width:200px;" />
+              <div style="display:flex;gap:6px;">
+                ${['All','Paid','Pending','Overdue'].map(st => `<button class="btn ${filterStatus===st?'btn-primary':'btn-soft'}" onclick="filterStatus='${st}';render()">${st}</button>`).join('')}
+              </div>
             </div>
-            <div style="display:flex;align-items:center;gap:12px;">
-              <strong>₹${total.toLocaleString('en-IN')}</strong>
-              <span class="badge ${inv.status === 'Paid' ? 'paid' : 'pending'}" onclick="toggle('${inv.id}')">${inv.status}</span>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead><tr><th>Invoice</th><th>Client &amp; GSTIN</th><th>Tax Split</th><th>Total (INR)</th><th>Status (Click)</th><th>Actions</th></tr></thead>
+                <tbody>
+                  ${list.map(i => {
+                    const c = calcInv(i);
+                    const cls = i.status === 'Paid' ? 'paid' : i.status === 'Pending' ? 'pending' : 'overdue';
+                    return `<tr>
+                      <td><strong>${i.id}</strong><div class="muted">Due ${i.due}</div></td>
+                      <td><strong>${i.client}</strong><div class="muted">${i.gstin}</div></td>
+                      <td>${i.taxType} (${i.gstRate}%)<div class="muted">Tax: ₹${c.tax.toLocaleString('en-IN')}</div></td>
+                      <td><strong>₹${c.total.toLocaleString('en-IN')}</strong></td>
+                      <td><span class="badge ${cls}" onclick="cycleStatus('${i.id}')">${i.status}</span></td>
+                      <td style="white-space:nowrap;">
+                        <button class="btn btn-soft" style="padding:5px 10px;font-size:12px;" onclick="duplicateInv('${i.id}')">Duplicate</button>
+                        <button class="btn btn-danger" style="padding:5px 10px;font-size:12px;" onclick="deleteInv('${i.id}')">✕</button>
+                      </td>
+                    </tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
             </div>
           </div>`;
-      }).join('');
-      updateCalc();
+      } else if (activeTab === 'builder') {
+        const c = calcInv(draft);
+        root.innerHTML = `
+          <div class="grid2">
+            <div class="panel no-print">
+              <h2 style="font-size:18px;font-weight:800;margin-bottom:12px;">Invoice Details</h2>
+              <label>Client / Company Name</label>
+              <input value="${draft.client}" oninput="draft.client=this.value;renderPreviewOnly()" style="width:100%;" />
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div><label>Client GSTIN</label><input value="${draft.gstin}" oninput="draft.gstin=this.value;renderPreviewOnly()" style="width:100%;" /></div>
+                <div><label>Due Date</label><input value="${draft.due}" oninput="draft.due=this.value;renderPreviewOnly()" style="width:100%;" /></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+                <div><label>Tax Type</label><select onchange="draft.taxType=this.value;render()" style="width:100%;"><option ${draft.taxType==='CGST+SGST'?'selected':''}>CGST+SGST</option><option ${draft.taxType==='IGST'?'selected':''}>IGST</option></select></div>
+                <div><label>GST Rate %</label><select onchange="draft.gstRate=Number(this.value);render()" style="width:100%;">${[0,5,12,18,28].map(r=>`<option value="${r}" ${draft.gstRate===r?'selected':''}>${r}%</option>`).join('')}</select></div>
+                <div><label>Discount %</label><input type="number" min="0" max="50" value="${draft.discount}" oninput="draft.discount=Number(this.value||0);render()" style="width:100%;" /></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px;">
+                <strong style="font-size:13px;">Line Items</strong>
+                <button class="btn btn-soft" style="padding:5px 10px;font-size:12px;" onclick="addDraftLine()">+ Add Row</button>
+              </div>
+              ${draft.items.map((it, idx) => `
+                <div class="line-item">
+                  <input value="${it.desc}" oninput="draft.items[${idx}].desc=this.value;renderPreviewOnly()" placeholder="Description" />
+                  <input type="number" min="1" value="${it.qty}" oninput="draft.items[${idx}].qty=Math.max(1,Number(this.value||1));render()" />
+                  <input type="number" min="0" value="${it.rate}" oninput="draft.items[${idx}].rate=Math.max(0,Number(this.value||0));render()" />
+                  <button class="btn btn-danger" style="padding:6px 10px;" onclick="removeDraftLine(${idx})">✕</button>
+                </div>`).join('')}
+              <div style="display:flex;gap:10px;margin-top:18px;">
+                <button class="btn btn-primary" style="flex:1;" onclick="saveDraftInvoice()">Save to Ledger</button>
+                <button class="btn btn-soft" onclick="window.print()">🖨 Print / PDF</button>
+              </div>
+            </div>
+
+            <div class="preview" id="invPreview">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0f172a;padding-bottom:14px;margin-bottom:16px;">
+                <div><div style="font-size:20px;font-weight:900;">TAX INVOICE</div><div class="muted">Issued by BIGCREATER65 Studio · Jaipur</div></div>
+                <div style="text-align:right;font-size:13px;"><strong>INV-2026-${101 + invoices.length}</strong><div class="muted">Due: ${draft.due}</div></div>
+              </div>
+              <div style="margin-bottom:16px;font-size:14px;"><strong>Bill To:</strong> ${draft.client}<div class="muted">GSTIN: ${draft.gstin}</div></div>
+              <table>
+                <thead><tr><th>Item</th><th>Qty</th><th style="text-align:right;">Amount</th></tr></thead>
+                <tbody>
+                  ${draft.items.map(it => `<tr><td>${it.desc}</td><td>${it.qty}</td><td style="text-align:right;">₹${(it.qty*it.rate).toLocaleString('en-IN')}</td></tr>`).join('')}
+                </tbody>
+              </table>
+              <div style="margin-top:16px;font-size:14px;display:flex;flex-direction:column;gap:6px;">
+                <div style="display:flex;justify-content:space-between;"><span>Subtotal</span><strong>₹${c.sub.toLocaleString('en-IN')}</strong></div>
+                ${c.discAmt ? `<div style="display:flex;justify-content:space-between;color:#15803d;"><span>Discount (${draft.discount}%)</span><strong>−₹${c.discAmt.toLocaleString('en-IN')}</strong></div>` : ''}
+                ${draft.taxType === 'CGST+SGST'
+                  ? `<div style="display:flex;justify-content:space-between;"><span>CGST (${draft.gstRate/2}%)</span><span>₹${Math.round(c.tax/2).toLocaleString('en-IN')}</span></div>
+                     <div style="display:flex;justify-content:space-between;"><span>SGST (${draft.gstRate/2}%)</span><span>₹${(c.tax - Math.round(c.tax/2)).toLocaleString('en-IN')}</span></div>`
+                  : `<div style="display:flex;justify-content:space-between;"><span>IGST (${draft.gstRate}%)</span><span>₹${c.tax.toLocaleString('en-IN')}</span></div>`}
+                <div style="display:flex;justify-content:space-between;border-top:2px solid #0f172a;padding-top:8px;margin-top:6px;font-size:18px;">
+                  <strong>Grand Total</strong><strong style="color:#2563eb;">₹${c.total.toLocaleString('en-IN')}</strong>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      } else {
+        const byClient = {};
+        invoices.forEach(i => {
+          const c = calcInv(i);
+          if (!byClient[i.client]) byClient[i.client] = { gstin: i.gstin, count: 0, total: 0, tax: 0 };
+          byClient[i.client].count++; byClient[i.client].total += c.total; byClient[i.client].tax += c.tax;
+        });
+        root.innerHTML = `
+          <div class="panel">
+            <h2 style="font-size:18px;font-weight:800;margin-bottom:16px;">Client Billing &amp; GST Summary</h2>
+            <table>
+              <thead><tr><th>Client</th><th>GSTIN</th><th>Invoices</th><th>Total GST</th><th>Lifetime Billed</th></tr></thead>
+              <tbody>
+                ${Object.entries(byClient).map(([name, d]) => `<tr><td><strong>${name}</strong></td><td class="muted">${d.gstin}</td><td>${d.count}</td><td>₹${d.tax.toLocaleString('en-IN')}</td><td><strong>₹${d.total.toLocaleString('en-IN')}</strong></td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>`;
+      }
     }
+    function renderPreviewOnly() { render(); }
     render();
   </script>
 </body>

@@ -3,203 +3,391 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STOCKFLOW ERP — Inventory &amp; Order Portal Demo | BIGCREATER65</title>
+  <title>STOCKFLOW ERP — Advanced Inventory &amp; Order Suite | BIGCREATER65</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.5; }
     .demo-bar { background: #0f172a; color: #e2e8f0; padding: 10px 20px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
     .demo-bar a { color: #38bdf8; text-decoration: none; font-weight: 600; }
-    header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .logo { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; color: #0f172a; display: flex; align-items: center; gap: 10px; }
+    header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; position: sticky; top: 0; z-index: 20; }
+    .logo { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
     .logo-badge { background: linear-gradient(135deg, #2563eb, #06b6d4); color: #fff; width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 900; }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 26px; }
-    .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; box-shadow: 0 2px 10px rgba(15,23,42,0.03); }
-    .kpi-label { font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.7px; }
-    .kpi-val { font-size: 30px; font-weight: 800; margin-top: 6px; }
-    .grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 22px; align-items: start; }
-    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
-    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 22px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); }
-    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-    .panel-head h2 { font-size: 18px; font-weight: 800; }
-    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
-    input, select { border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 14px; font-size: 14px; background: #fff; color: #0f172a; }
-    input { flex: 1; min-width: 180px; }
-    .btn { border: none; border-radius: 10px; padding: 9px 15px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.15s; }
+    .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-tab { border: 1px solid transparent; background: transparent; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; color: #475569; cursor: pointer; }
+    .nav-tab.active { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 26px 20px 64px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px 20px; box-shadow: 0 2px 10px rgba(15,23,42,0.03); }
+    .kpi-l { font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.7px; }
+    .kpi-v { font-size: 28px; font-weight: 900; margin-top: 6px; }
+    .kpi-s { font-size: 12px; color: #64748b; margin-top: 2px; }
+    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 22px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); margin-bottom: 20px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .panel-head h2 { font-size: 17px; font-weight: 800; }
+    .btn { border: none; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.15s; display: inline-flex; align-items: center; gap: 6px; }
     .btn-primary { background: #2563eb; color: #fff; }
     .btn-primary:hover { background: #1d4ed8; }
     .btn-soft { background: #f1f5f9; color: #0f172a; border: 1px solid #e2e8f0; }
     .btn-soft:hover { background: #e2e8f0; }
-    .sku-list { display: flex; flex-direction: column; gap: 10px; }
-    .sku-row { border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .sku-row.low { border-color: #fecaca; background: #fef2f2; }
-    .badge { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 99px; text-transform: uppercase; }
+    .btn-danger { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    input, select { border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 13px; font-size: 14px; background: #fff; color: #0f172a; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; font-size: 11px; font-weight: 800; text-transform: uppercase; color: #64748b; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; }
+    td { padding: 13px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    tr.low-row { background: #fef2f2; }
+    .badge { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 99px; text-transform: uppercase; display: inline-block; }
     .b-ok { background: #dcfce7; color: #15803d; }
     .b-low { background: #fee2e2; color: #b91c1c; }
     .b-new { background: #dbeafe; color: #1d4ed8; }
     .b-pack { background: #cffafe; color: #0e7490; }
     .b-done { background: #dcfce7; color: #15803d; }
-    .qty-controls { display: flex; align-items: center; gap: 8px; }
-    .qty-btn { width: 30px; height: 30px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-weight: 800; cursor: pointer; }
-    .qty-btn:hover { border-color: #2563eb; color: #2563eb; }
-    .order-card { border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
-    .order-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .kanban { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 860px) { .kanban { grid-template-columns: 1fr; } }
+    .k-col { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; min-height: 320px; }
+    .k-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(15,23,42,0.03); }
+    .grid2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+    @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.45); display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+    .modal-bg.open { display: flex; }
+    .modal { background: #fff; border-radius: 20px; padding: 26px; width: 100%; max-width: 480px; box-shadow: 0 24px 60px rgba(15,23,42,0.25); }
+    .modal label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin: 12px 0 4px; }
+    .modal input, .modal select { width: 100%; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .muted { color: #64748b; font-size: 13px; }
+    .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 13px; font-weight: 700; }
+    .bar-track { flex: 1; height: 12px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #2563eb, #06b6d4); }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff; padding: 12px 18px; border-radius: 12px; font-size: 13px; font-weight: 700; display: none; z-index: 60; box-shadow: 0 10px 28px rgba(0,0,0,0.25); }
   </style>
 </head>
 <body>
   <div class="demo-bar">
-    <span>Interactive Concept Demo by <strong>BIGCREATER65</strong> — Live Inventory &amp; Order Management Portal</span>
+    <span>Advanced Interactive Concept Demo by <strong>BIGCREATER65</strong> — Multi-Module Warehouse &amp; Order ERP</span>
     <a href="https://bigcreater65-studio.github.io/website/portfolio/inventory-order-portal/">← Back to BIGCREATER65</a>
   </div>
   <header>
     <div class="logo"><span class="logo-badge">S</span> STOCKFLOW ERP</div>
-    <div style="display:flex;gap:10px;">
+    <nav class="nav-tabs" id="navTabs"></nav>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-soft" onclick="openOrderModal()">+ New Order</button>
+      <button class="btn btn-primary" onclick="openSkuModal()">+ Add SKU</button>
       <button class="btn btn-soft" onclick="exportCSV()">Export CSV</button>
-      <button class="btn btn-primary" onclick="addSampleOrder()">+ New Demo Order</button>
     </div>
   </header>
 
   <main class="wrap">
     <section class="kpis" id="kpis"></section>
-
-    <div class="grid">
-      <section class="panel">
-        <div class="panel-head">
-          <h2>Live SKU Inventory</h2>
-          <span class="muted">Adjust stock with + / −</span>
-        </div>
-        <div class="controls">
-          <input id="search" type="search" placeholder="Search SKU or product name..." oninput="render()" />
-          <select id="cat" onchange="render()">
-            <option value="All">All Categories</option>
-            <option value="Electronics">Electronics</option>
-            <option value="Packaging">Packaging</option>
-            <option value="Hardware">Hardware</option>
-          </select>
-        </div>
-        <div class="sku-list" id="skuList"></div>
-      </section>
-
-      <section class="panel">
-        <div class="panel-head">
-          <h2>Order Pipeline</h2>
-          <span class="muted">Click to advance stage</span>
-        </div>
-        <div id="orderList"></div>
-      </section>
-    </div>
+    <div id="viewRoot"></div>
   </main>
 
+  <!-- Add SKU Modal -->
+  <div class="modal-bg" id="skuModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 style="font-size:18px;font-weight:800;">Add New Inventory SKU</h3>
+        <button class="btn btn-soft" onclick="closeModals()">✕</button>
+      </div>
+      <div class="row2">
+        <div><label>SKU Code</label><input id="mSku" placeholder="SKU-601" /></div>
+        <div><label>Category</label><select id="mCat"><option>Electronics</option><option>Hardware</option><option>Packaging</option><option>Accessories</option></select></div>
+      </div>
+      <label>Product Name</label><input id="mName" placeholder="e.g. Smart Motion Sensor" />
+      <div class="row2">
+        <div><label>Opening Stock</label><input id="mStock" type="number" value="40" min="0" /></div>
+        <div><label>Low-Stock Alert ≤</label><input id="mMin" type="number" value="15" min="1" /></div>
+      </div>
+      <div class="row2">
+        <div><label>Unit Price (₹)</label><input id="mPrice" type="number" value="1250" min="1" /></div>
+        <div><label>Warehouse Bin</label><input id="mBin" value="A-14" /></div>
+      </div>
+      <label>Primary Supplier</label><input id="mSup" value="Jaipur Industrial Supply" />
+      <button class="btn btn-primary" style="width:100%;margin-top:18px;justify-content:center;" onclick="saveSku()">Save SKU to Warehouse</button>
+    </div>
+  </div>
+
+  <!-- Create Order Modal -->
+  <div class="modal-bg" id="orderModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 style="font-size:18px;font-weight:800;">Create Sales Order (Auto-Deducts Stock)</h3>
+        <button class="btn btn-soft" onclick="closeModals()">✕</button>
+      </div>
+      <label>Customer / Distributor</label><input id="oClient" placeholder="e.g. Rajasthan Solar Mart" />
+      <label>Select Product SKU</label><select id="oSku"></select>
+      <label>Order Quantity</label><input id="oQty" type="number" value="10" min="1" />
+      <button class="btn btn-primary" style="width:100%;margin-top:18px;justify-content:center;" onclick="saveOrder()">Create Order &amp; Reserve Stock</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
   <script>
-    const defaultSkus = [
-      { id: 'SKU-104', name: 'Smart LED Panel 40W', cat: 'Electronics', stock: 142, min: 25, price: 1450 },
-      { id: 'SKU-209', name: 'Industrial Temp Sensor', cat: 'Hardware', stock: 8, min: 15, price: 2800 },
-      { id: 'SKU-318', name: 'Power Supply Module Pro', cat: 'Electronics', stock: 64, min: 20, price: 3200 },
-      { id: 'SKU-412', name: 'Corrugated Export Box (L)', cat: 'Packaging', stock: 12, min: 30, price: 180 },
-      { id: 'SKU-520', name: 'DIN Rail Relay Switch', cat: 'Hardware', stock: 89, min: 20, price: 950 },
+    const initSkus = [
+      { id: 'SKU-104', name: 'Smart LED Panel 40W', cat: 'Electronics', stock: 142, min: 25, price: 1450, bin: 'A-01', sup: 'Bhiwadi Tech Lighting' },
+      { id: 'SKU-209', name: 'Industrial Temp Sensor', cat: 'Hardware', stock: 8, min: 15, price: 2800, bin: 'B-04', sup: 'Jaipur Industrial Supply' },
+      { id: 'SKU-318', name: 'Power Supply Module Pro', cat: 'Electronics', stock: 64, min: 20, price: 3200, bin: 'A-09', sup: 'Bhiwadi Tech Lighting' },
+      { id: 'SKU-412', name: 'Corrugated Export Box (L)', cat: 'Packaging', stock: 12, min: 30, price: 180, bin: 'C-02', sup: 'PinkCity Packagers' },
+      { id: 'SKU-520', name: 'DIN Rail Relay Switch', cat: 'Hardware', stock: 89, min: 20, price: 950, bin: 'B-11', sup: 'Jaipur Industrial Supply' },
+      { id: 'SKU-588', name: 'Waterproof Junction Box', cat: 'Accessories', stock: 54, min: 15, price: 420, bin: 'D-03', sup: 'Apex Hardware Co.' },
     ];
-    const defaultOrders = [
-      { id: 'ORD-8841', client: 'Jaipur Retail Co.', items: '18 units', total: '₹26,100', stage: 'New' },
-      { id: 'ORD-8842', client: 'Apex Logistics India', items: '40 units', total: '₹52,400', stage: 'Packed' },
-      { id: 'ORD-8843', client: 'Veda Hardware Mart', items: '12 units', total: '₹33,600', stage: 'Dispatched' },
+    const initOrders = [
+      { id: 'ORD-8841', client: 'Jaipur Retail Co.', skuId: 'SKU-104', qty: 18, total: 26100, stage: 'New', date: '14 Dec 2026' },
+      { id: 'ORD-8842', client: 'Apex Logistics India', skuId: 'SKU-318', qty: 15, total: 48000, stage: 'Packed', date: '14 Dec 2026' },
+      { id: 'ORD-8843', client: 'Veda Hardware Mart', skuId: 'SKU-520', qty: 24, total: 22800, stage: 'Dispatched', date: '13 Dec 2026' },
+      { id: 'ORD-8844', client: 'Kiran Electricals', skuId: 'SKU-588', qty: 30, total: 12600, stage: 'New', date: '14 Dec 2026' },
+    ];
+    const initLogs = [
+      { time: '14 Dec, 11:20 AM', msg: 'Low-stock alert triggered for SKU-209 (8 units left).' },
+      { time: '14 Dec, 10:05 AM', msg: 'Order ORD-8842 moved from New → Packed.' },
+      { time: '13 Dec, 05:40 PM', msg: 'Order ORD-8843 dispatched to Veda Hardware Mart.' },
     ];
 
-    let skus = JSON.parse(localStorage.getItem('sf_skus') || 'null') || defaultSkus;
-    let orders = JSON.parse(localStorage.getItem('sf_orders') || 'null') || defaultOrders;
+    let skus = JSON.parse(localStorage.getItem('sf2_skus') || 'null') || initSkus;
+    let orders = JSON.parse(localStorage.getItem('sf2_orders') || 'null') || initOrders;
+    let logs = JSON.parse(localStorage.getItem('sf2_logs') || 'null') || initLogs;
+    let activeTab = 'overview';
+    let searchQ = '';
+    let filterCat = 'All';
+    let filterStock = 'All';
 
-    function save() {
-      localStorage.setItem('sf_skus', JSON.stringify(skus));
-      localStorage.setItem('sf_orders', JSON.stringify(orders));
+    function persist() {
+      localStorage.setItem('sf2_skus', JSON.stringify(skus));
+      localStorage.setItem('sf2_orders', JSON.stringify(orders));
+      localStorage.setItem('sf2_logs', JSON.stringify(logs));
+    }
+    function notify(msg) {
+      logs.unshift({ time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }), msg });
+      persist();
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => { t.style.display = 'none'; }, 2800);
     }
 
-    function adjust(id, delta) {
+    function openSkuModal() { document.getElementById('skuModal').classList.add('open'); }
+    function openOrderModal() {
+      document.getElementById('oSku').innerHTML = skus.map(s => `<option value="${s.id}">${s.id} — ${s.name} (${s.stock} in stock)</option>`).join('');
+      document.getElementById('orderModal').classList.add('open');
+    }
+    function closeModals() {
+      document.getElementById('skuModal').classList.remove('open');
+      document.getElementById('orderModal').classList.remove('open');
+    }
+
+    function saveSku() {
+      const id = (document.getElementById('mSku').value.trim() || ('SKU-' + (600 + skus.length))).toUpperCase();
+      const name = document.getElementById('mName').value.trim();
+      if (!name) return alert('Please enter a product name.');
+      skus.unshift({
+        id, name,
+        cat: document.getElementById('mCat').value,
+        stock: Math.max(0, Number(document.getElementById('mStock').value || 0)),
+        min: Math.max(1, Number(document.getElementById('mMin').value || 10)),
+        price: Math.max(1, Number(document.getElementById('mPrice').value || 100)),
+        bin: document.getElementById('mBin').value.trim() || 'A-10',
+        sup: document.getElementById('mSup').value.trim() || 'General Supplier',
+      });
+      closeModals();
+      notify(`Added ${id} (${name}) to warehouse.`);
+      render();
+    }
+
+    function saveOrder() {
+      const client = document.getElementById('oClient').value.trim() || 'Walk-in B2B Buyer';
+      const skuId = document.getElementById('oSku').value;
+      const qty = Math.max(1, Number(document.getElementById('oQty').value || 1));
+      const s = skus.find(x => x.id === skuId);
+      if (!s) return;
+      if (s.stock < qty) return alert(`Only ${s.stock} units of ${s.id} available.`);
+      s.stock -= qty;
+      const oid = 'ORD-' + (8845 + orders.length);
+      orders.unshift({ id: oid, client, skuId, qty, total: qty * s.price, stage: 'New', date: 'Today' });
+      closeModals();
+      notify(`Created ${oid} for ${client} — deducted ${qty} units of ${skuId}.`);
+      render();
+    }
+
+    function adjustStock(id, delta) {
       const s = skus.find(x => x.id === id);
       if (!s) return;
       s.stock = Math.max(0, s.stock + delta);
-      save();
+      notify(`${delta > 0 ? 'Restocked' : 'Dispatched'} ${Math.abs(delta)} units of ${id} (Now ${s.stock}).`);
       render();
     }
 
-    function advanceOrder(id) {
+    function deleteSku(id) {
+      skus = skus.filter(x => x.id !== id);
+      notify(`Removed ${id} from catalog.`);
+      render();
+    }
+
+    function bulkRestockLow() {
+      let count = 0;
+      skus.forEach(s => { if (s.stock <= s.min) { s.stock += s.min * 2; count++; } });
+      if (count) notify(`Auto-restocked ${count} low-stock SKU(s) via Purchase Orders.`);
+      else notify('All SKUs are currently above minimum thresholds.');
+      render();
+    }
+
+    function moveOrder(id, stage) {
       const o = orders.find(x => x.id === id);
       if (!o) return;
-      o.stage = o.stage === 'New' ? 'Packed' : o.stage === 'Packed' ? 'Dispatched' : 'New';
-      save();
-      render();
-    }
-
-    function addSampleOrder() {
-      const num = 8844 + orders.length;
-      const clients = ['Kiran Traders', 'Metro Industrial', 'Rajasthan Exports', 'Solace Retail'];
-      orders.unshift({
-        id: 'ORD-' + num,
-        client: clients[orders.length % clients.length],
-        items: (5 + (orders.length * 3) % 25) + ' units',
-        total: '₹' + ((14500 + orders.length * 3200)).toLocaleString('en-IN'),
-        stage: 'New',
-      });
-      save();
+      o.stage = stage;
+      notify(`Moved ${id} (${o.client}) → ${stage}.`);
       render();
     }
 
     function exportCSV() {
-      const rows = [['SKU', 'Product', 'Category', 'Stock', 'MinThreshold', 'UnitPriceINR'], ...skus.map(s => [s.id, s.name, s.cat, s.stock, s.min, s.price])];
-      const csv = rows.map(r => r.join(',')).join('\n');
+      const rows = [['SKU','Name','Category','Stock','MinThreshold','UnitPriceINR','Bin','Supplier'], ...skus.map(s => [s.id, s.name, s.cat, s.stock, s.min, s.price, s.bin, s.sup])];
       const a = document.createElement('a');
-      a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
-      a.download = 'stockflow-inventory.csv';
+      a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(rows.map(r => r.join(',')).join('\n'));
+      a.download = 'stockflow-erp-inventory.csv';
       a.click();
+      notify('Exported full warehouse CSV.');
+    }
+
+    function resetDemo() {
+      localStorage.removeItem('sf2_skus'); localStorage.removeItem('sf2_orders'); localStorage.removeItem('sf2_logs');
+      skus = JSON.parse(JSON.stringify(initSkus));
+      orders = JSON.parse(JSON.stringify(initOrders));
+      logs = JSON.parse(JSON.stringify(initLogs));
+      notify('Demo data reset to defaults.');
+      render();
     }
 
     function render() {
-      const q = document.getElementById('search').value.toLowerCase();
-      const cat = document.getElementById('cat').value;
-      const lowCount = skus.filter(s => s.stock <= s.min).length;
-      const totalUnits = skus.reduce((a, b) => a + b.stock, 0);
-      const activeOrders = orders.filter(o => o.stage !== 'Dispatched').length;
+      const tabs = [
+        ['overview', 'Overview & Analytics'],
+        ['inventory', `Inventory (${skus.length})`],
+        ['kanban', `Order Pipeline (${orders.length})`],
+        ['logs', `Audit Log (${logs.length})`],
+      ];
+      document.getElementById('navTabs').innerHTML = tabs.map(([id, label]) =>
+        `<button class="nav-tab ${activeTab === id ? 'active' : ''}" onclick="activeTab='${id}';render()">${label}</button>`
+      ).join('');
+
+      const totalVal = skus.reduce((a, s) => a + s.stock * s.price, 0);
+      const lowList = skus.filter(s => s.stock <= s.min);
+      const orderVal = orders.reduce((a, o) => a + o.total, 0);
+      const pendingOrd = orders.filter(o => o.stage !== 'Dispatched').length;
 
       document.getElementById('kpis').innerHTML = `
-        <div class="kpi"><div class="kpi-label">Total Units in Stock</div><div class="kpi-val" style="color:#0f172a">${totalUnits}</div></div>
-        <div class="kpi"><div class="kpi-label">Low Stock Alerts</div><div class="kpi-val" style="color:${lowCount ? '#dc2626' : '#16a34a'}">${lowCount}</div></div>
-        <div class="kpi"><div class="kpi-label">Active Orders</div><div class="kpi-val" style="color:#2563eb">${activeOrders}</div></div>
-        <div class="kpi"><div class="kpi-label">Dispatched</div><div class="kpi-val" style="color:#0891b2">${orders.length - activeOrders}</div></div>
+        <div class="kpi"><div class="kpi-l">Inventory Valuation</div><div class="kpi-v">₹${(totalVal/100000).toFixed(2)}L</div><div class="kpi-s">${skus.reduce((a,b)=>a+b.stock,0)} total units across ${skus.length} SKUs</div></div>
+        <div class="kpi"><div class="kpi-l">Low-Stock Alerts</div><div class="kpi-v" style="color:${lowList.length ? '#dc2626' : '#16a34a'}">${lowList.length}</div><div class="kpi-s">${lowList.length ? 'Needs immediate PO' : 'All bins healthy'}</div></div>
+        <div class="kpi"><div class="kpi-l">Order Pipeline Value</div><div class="kpi-v" style="color:#2563eb">₹${orderVal.toLocaleString('en-IN')}</div><div class="kpi-s">${pendingOrd} active · ${orders.length - pendingOrd} dispatched</div></div>
+        <div class="kpi"><div class="kpi-l">Fill Rate</div><div class="kpi-v" style="color:#0891b2">${Math.round(((skus.length - lowList.length) / Math.max(1, skus.length)) * 100)}%</div><div class="kpi-s">Warehouse readiness score</div></div>
       `;
 
-      const filtered = skus.filter(s => (cat === 'All' || s.cat === cat) && (s.name.toLowerCase().includes(q) || s.id.toLowerCase().includes(q)));
-      document.getElementById('skuList').innerHTML = filtered.map(s => {
-        const isLow = s.stock <= s.min;
-        return `
-          <div class="sku-row ${isLow ? 'low' : ''}">
-            <div>
-              <div style="font-weight:700;font-size:15px;">${s.id} · ${s.name}</div>
-              <div class="muted">${s.cat} · ₹${s.price.toLocaleString('en-IN')}/unit · Alert ≤ ${s.min}</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;">
-              <span class="badge ${isLow ? 'b-low' : 'b-ok'}">${isLow ? 'Low Stock' : 'In Stock'}</span>
-              <div class="qty-controls">
-                <button class="qty-btn" onclick="adjust('${s.id}', -5)">−</button>
-                <strong style="min-width:34px;text-align:center;">${s.stock}</strong>
-                <button class="qty-btn" onclick="adjust('${s.id}', 5)">+</button>
+      const root = document.getElementById('viewRoot');
+      if (activeTab === 'overview') {
+        const cats = {};
+        skus.forEach(s => { cats[s.cat] = (cats[s.cat] || 0) + s.stock * s.price; });
+        const maxCat = Math.max(1, ...Object.values(cats));
+        root.innerHTML = `
+          <div class="grid2">
+            <div class="panel">
+              <div class="panel-head"><h2>Inventory Value by Category</h2><button class="btn btn-soft" onclick="bulkRestockLow()">⚡ Auto-Restock Low SKUs</button></div>
+              ${Object.entries(cats).map(([c, v]) => `
+                <div class="bar-row">
+                  <span style="width:110px;">${c}</span>
+                  <div class="bar-track"><div class="bar-fill" style="width:${Math.round((v/maxCat)*100)}%"></div></div>
+                  <span style="width:95px;text-align:right;">₹${v.toLocaleString('en-IN')}</span>
+                </div>`).join('')}
+              <div style="margin-top:24px;padding-top:16px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;">
+                <span class="muted">All changes auto-save in your browser.</span>
+                <button class="btn btn-soft" onclick="resetDemo()">Reset Demo Data</button>
               </div>
             </div>
-          </div>`;
-      }).join('');
-
-      document.getElementById('orderList').innerHTML = orders.map(o => {
-        const cls = o.stage === 'New' ? 'b-new' : o.stage === 'Packed' ? 'b-pack' : 'b-done';
-        return `
-          <div class="order-card">
-            <div class="order-top">
-              <strong>${o.id} · ${o.client}</strong>
-              <span class="badge ${cls}">${o.stage}</span>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
-              <span class="muted">${o.items} · <strong>${o.total}</strong></span>
-              <button class="btn btn-soft" style="padding:6px 12px;font-size:12px;" onclick="advanceOrder('${o.id}')">Next Stage →</button>
+            <div class="panel">
+              <div class="panel-head"><h2>Low-Stock Action Queue</h2><span class="badge ${lowList.length ? 'b-low' : 'b-ok'}">${lowList.length} Items</span></div>
+              ${lowList.length === 0 ? '<p class="muted">No low-stock items right now! Everything is above threshold.</p>' : lowList.map(s => `
+                <div style="border:1px solid #fecaca;background:#fef2f2;border-radius:12px;padding:12px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                  <div><strong>${s.id} · ${s.name}</strong><div class="muted">Only ${s.stock} left (Min: ${s.min}) · ${s.sup}</div></div>
+                  <button class="btn btn-primary" onclick="adjustStock('${s.id}', 25)">+25 PO</button>
+                </div>`).join('')}
             </div>
           </div>`;
-      }).join('');
+      } else if (activeTab === 'inventory') {
+        const filtered = skus.filter(s =>
+          (filterCat === 'All' || s.cat === filterCat) &&
+          (filterStock === 'All' || (filterStock === 'Low' ? s.stock <= s.min : s.stock > s.min)) &&
+          (s.name.toLowerCase().includes(searchQ) || s.id.toLowerCase().includes(searchQ) || s.bin.toLowerCase().includes(searchQ))
+        );
+        root.innerHTML = `
+          <div class="panel">
+            <div class="panel-head"><h2>Warehouse SKU Directory</h2><button class="btn btn-soft" onclick="bulkRestockLow()">⚡ Restock All Low</button></div>
+            <div class="controls">
+              <input value="${searchQ}" placeholder="Search SKU, product, or bin..." oninput="searchQ=this.value.toLowerCase();render()" style="flex:1;min-width:200px;" />
+              <select onchange="filterCat=this.value;render()">
+                ${['All','Electronics','Hardware','Packaging','Accessories'].map(c => `<option ${filterCat===c?'selected':''}>${c}</option>`).join('')}
+              </select>
+              <select onchange="filterStock=this.value;render()">
+                <option value="All" ${filterStock==='All'?'selected':''}>All Statuses</option>
+                <option value="Low" ${filterStock==='Low'?'selected':''}>Low Stock Only</option>
+                <option value="OK" ${filterStock==='OK'?'selected':''}>Healthy Stock</option>
+              </select>
+            </div>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead><tr><th>SKU / Product</th><th>Bin</th><th>Unit Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  ${filtered.map(s => {
+                    const low = s.stock <= s.min;
+                    return `<tr class="${low ? 'low-row' : ''}">
+                      <td><strong>${s.id}</strong> · ${s.name}<div class="muted">${s.cat} · ${s.sup}</div></td>
+                      <td><strong>${s.bin}</strong></td>
+                      <td>₹${s.price.toLocaleString('en-IN')}</td>
+                      <td><strong>${s.stock}</strong> <span class="muted">/ min ${s.min}</span></td>
+                      <td><span class="badge ${low ? 'b-low' : 'b-ok'}">${low ? 'Low Stock' : 'In Stock'}</span></td>
+                      <td style="white-space:nowrap;">
+                        <button class="btn btn-soft" style="padding:5px 10px;" onclick="adjustStock('${s.id}',-5)">−5</button>
+                        <button class="btn btn-soft" style="padding:5px 10px;" onclick="adjustStock('${s.id}',10)">+10</button>
+                        <button class="btn btn-danger" style="padding:5px 10px;" onclick="deleteSku('${s.id}')">✕</button>
+                      </td>
+                    </tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+      } else if (activeTab === 'kanban') {
+        const stages = ['New', 'Packed', 'Dispatched'];
+        root.innerHTML = `
+          <div class="kanban">
+            ${stages.map(st => {
+              const list = orders.filter(o => o.stage === st);
+              const badgeCls = st === 'New' ? 'b-new' : st === 'Packed' ? 'b-pack' : 'b-done';
+              return `
+                <div class="k-col">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                    <span class="badge ${badgeCls}">${st}</span>
+                    <strong class="muted">${list.length} order(s)</strong>
+                  </div>
+                  ${list.map(o => `
+                    <div class="k-card">
+                      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px;">
+                        <span>${o.id}</span><span>₹${o.total.toLocaleString('en-IN')}</span>
+                      </div>
+                      <div style="font-size:14px;font-weight:600;margin-top:4px;">${o.client}</div>
+                      <div class="muted" style="margin-top:2px;">${o.skuId} × ${o.qty} units · ${o.date}</div>
+                      <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap;">
+                        ${st !== 'New' ? `<button class="btn btn-soft" style="padding:5px 10px;font-size:12px;" onclick="moveOrder('${o.id}','New')">← New</button>` : ''}
+                        ${st !== 'Packed' ? `<button class="btn btn-soft" style="padding:5px 10px;font-size:12px;" onclick="moveOrder('${o.id}','Packed')">Pack</button>` : ''}
+                        ${st !== 'Dispatched' ? `<button class="btn btn-primary" style="padding:5px 10px;font-size:12px;" onclick="moveOrder('${o.id}','Dispatched')">Dispatch ✓</button>` : ''}
+                      </div>
+                    </div>`).join('')}
+                </div>`;
+            }).join('')}
+          </div>`;
+      } else {
+        root.innerHTML = `
+          <div class="panel">
+            <div class="panel-head"><h2>Warehouse Activity Audit Log</h2><span class="muted">Real-time record of every action</span></div>
+            ${logs.map(l => `<div style="padding:12px 0;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;gap:12px;font-size:14px;"><span>${l.msg}</span><span class="muted" style="white-space:nowrap;">${l.time}</span></div>`).join('')}
+          </div>`;
+      }
     }
     render();
   </script>

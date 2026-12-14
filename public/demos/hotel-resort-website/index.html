@@ -3,112 +3,245 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HAVELI ROYALE JAIPUR — Boutique Heritage Hotel Demo | BIGCREATER65</title>
+  <title>HAVELI ROYALE JAIPUR — Advanced Direct-Booking &amp; Concierge Demo | BIGCREATER65</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; background: #fffbf5; color: #1f2937; line-height: 1.5; }
     .demo-bar { background: #1e293b; color: #f8fafc; padding: 10px 20px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
     .demo-bar a { color: #fbbf24; text-decoration: none; font-weight: 600; }
-    header { background: #fff; border-bottom: 1px solid #f3e8d2; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; }
+    header { background: #fff; border-bottom: 1px solid #f3e8d2; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 20; }
     .brand { font-size: 20px; font-weight: 800; letter-spacing: 2px; color: #78350f; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 20px 60px; }
-    .hero-box { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); color: #fff; border-radius: 24px; padding: 44px 36px; margin-bottom: 32px; }
-    .hero-box h1 { font-size: 38px; font-weight: 800; line-height: 1.15; }
-    .hero-box p { margin-top: 12px; font-size: 17px; opacity: 0.92; max-width: 620px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+    .hero-box { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); color: #fff; border-radius: 24px; padding: 38px 34px; margin-bottom: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .hero-box h1 { font-size: 36px; font-weight: 800; line-height: 1.15; }
     .grid { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 26px; align-items: start; }
-    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
-    .room { background: #fff; border: 1.5px solid #f3e8d2; border-radius: 18px; padding: 22px; margin-bottom: 14px; cursor: pointer; transition: 0.15s; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
-    .room.selected { border-color: #b45309; background: #fffbeb; }
-    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-    .tag { font-size: 11px; font-weight: 700; background: #fef3c7; color: #92400e; padding: 3px 9px; border-radius: 99px; }
-    .card { background: #fff; border: 1px solid #f3e8d2; border-radius: 20px; padding: 26px; box-shadow: 0 14px 32px rgba(120,53,15,0.08); }
-    label { display: block; font-size: 13px; font-weight: 700; margin: 12px 0 6px; color: #4b5563; }
-    input, select { width: 100%; border: 1px solid #d1d5db; border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .pill { border: 1px solid #e5d5b7; background: #fff; padding: 7px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; cursor: pointer; color: #78350f; }
+    .pill.active { background: #78350f; color: #fff; border-color: #78350f; }
+    .room { background: #fff; border: 1.5px solid #f3e8d2; border-radius: 18px; padding: 20px; margin-bottom: 14px; cursor: pointer; transition: 0.15s; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+    .room.selected { border-color: #b45309; background: #fffbeb; box-shadow: 0 8px 20px rgba(180,83,9,0.1); }
+    .addon { background: #fff; border: 1.5px solid #f3e8d2; border-radius: 14px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .addon.active { border-color: #b45309; background: #fffbeb; }
+    .addon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    @media (max-width: 640px) { .addon-grid { grid-template-columns: 1fr; } }
+    .card { background: #fff; border: 1px solid #f3e8d2; border-radius: 20px; padding: 24px; box-shadow: 0 14px 32px rgba(120,53,15,0.08); position: sticky; top: 82px; }
+    label { display: block; font-size: 12px; font-weight: 700; margin: 12px 0 5px; color: #4b5563; text-transform: uppercase; letter-spacing: 0.5px; }
+    input, select { width: 100%; border: 1px solid #d1d5db; border-radius: 10px; padding: 9px 12px; font-size: 14px; }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .total { background: #fef3c7; border-radius: 12px; padding: 14px; margin-top: 16px; display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: #78350f; }
-    .btn { width: 100%; margin-top: 16px; background: #78350f; color: #fff; border: none; border-radius: 12px; padding: 14px; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .summary { background: #fffbeb; border: 1px solid #fde68a; border-radius: 14px; padding: 14px; margin-top: 14px; font-size: 14px; }
+    .s-line { display: flex; justify-content: space-between; margin-bottom: 5px; }
+    .btn { width: 100%; margin-top: 14px; background: #78350f; color: #fff; border: none; border-radius: 12px; padding: 13px; font-size: 15px; font-weight: 800; cursor: pointer; }
     .btn:hover { background: #92400e; }
-    .ok { margin-top: 14px; background: #f0fdf4; border: 1px solid #86efac; color: #166534; padding: 14px; border-radius: 12px; font-size: 14px; }
+    .btn-sm { border: 1px solid #e5d5b7; background: #fff; color: #78350f; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .tag { font-size: 11px; font-weight: 700; background: #fef3c7; color: #92400e; padding: 3px 9px; border-radius: 99px; display: inline-block; margin: 4px 4px 0 0; }
+    .muted { color: #6b7280; font-size: 13px; }
   </style>
 </head>
 <body>
   <div class="demo-bar">
-    <span>Interactive Concept Demo by <strong>BIGCREATER65</strong> — Boutique Heritage Hotel Website</span>
+    <span>Advanced Interactive Concept Demo by <strong>BIGCREATER65</strong> — Heritage Hotel Direct Booking &amp; Concierge</span>
     <a href="https://bigcreater65-studio.github.io/website/portfolio/hotel-resort-website/">← Back to BIGCREATER65</a>
   </div>
   <header>
     <div class="brand">HAVELI ROYALE JAIPUR</div>
-    <span style="font-size:13px;font-weight:600;color:#92400e;">Near Amer Fort, Jaipur · Direct Booking Demo</span>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <span class="muted">Direct Code: <strong>ROYAL10</strong> (10% Off)</span>
+      <button class="btn-sm" onclick="toggleRes()">My Stays (<span id="resCount">0</span>)</button>
+    </div>
   </header>
 
   <main class="wrap">
     <section class="hero-box">
-      <h1>Heritage Architecture.<br/>Effortless Direct Bookings.</h1>
-      <p>Experience royal Rajasthani hospitality with transparent direct-booking rates, live stay calculator, and instant reservation requests.</p>
+      <div>
+        <h1>Heritage Architecture.<br/>Commission-Free Direct Stays.</h1>
+        <p style="margin-top:10px;opacity:0.92;max-width:560px;">Compare heritage suites, add curated Jaipur experiences, calculate exact GST-inclusive stay totals, and book directly.</p>
+      </div>
+      <div style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.28);border-radius:16px;padding:18px 22px;text-align:center;">
+        <div style="font-size:12px;font-weight:800;letter-spacing:1px;color:#fde68a;">DIRECT BOOKING PERK</div>
+        <div style="font-size:24px;font-weight:900;margin-top:4px;">Save 18% vs OTAs</div>
+        <div style="font-size:12px;opacity:0.9;">+ Complimentary Breakfast</div>
+      </div>
     </section>
 
     <div class="grid">
       <section>
-        <h2 style="font-size:20px;font-weight:800;margin-bottom:14px;">Select Your Suite</h2>
+        <h2 style="font-size:18px;font-weight:800;margin-bottom:10px;">1. Filter &amp; Choose Your Suite</h2>
+        <div class="filters" id="filters"></div>
         <div id="rooms"></div>
+
+        <h2 style="font-size:18px;font-weight:800;margin-top:26px;">2. Curated Jaipur Experiences (Optional Add-Ons)</h2>
+        <div class="addon-grid" id="addons"></div>
+
+        <div id="myResPanel" style="display:none;margin-top:26px;">
+          <h2 style="font-size:18px;font-weight:800;margin-bottom:10px;">Your Saved Reservations</h2>
+          <div id="resList"></div>
+        </div>
       </section>
 
       <aside class="card">
-        <h2 style="font-size:20px;font-weight:800;margin-bottom:10px;">Instant Stay Calculator</h2>
+        <h2 style="font-size:20px;font-weight:800;margin-bottom:8px;">Direct Stay Calculator</h2>
         <div id="selRoom" style="font-size:14px;color:#78350f;font-weight:700;"></div>
+
         <div class="row2">
-          <div><label>Check-In</label><input id="cin" type="date" onchange="calc()" /></div>
-          <div><label>Nights</label><input id="nights" type="number" min="1" max="14" value="2" oninput="calc()" /></div>
+          <div><label>Check-In</label><input id="cin" type="date" onchange="render()" /></div>
+          <div><label>Check-Out</label><input id="cout" type="date" onchange="render()" /></div>
         </div>
-        <label>Guests</label>
-        <select id="guests"><option>2 Adults</option><option>2 Adults, 1 Child</option><option>4 Adults (Family)</option></select>
-        <label>Guest Name</label>
+        <div class="row2">
+          <div><label>Rooms</label><input id="rcount" type="number" min="1" max="5" value="1" oninput="render()" /></div>
+          <div><label>Guests</label><select id="guests"><option>2 Adults</option><option>2 Adults, 1 Child</option><option>4 Adults</option></select></div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <input id="pcode" placeholder="Promo code (ROYAL10)" />
+          <button class="btn-sm" onclick="applyPromo()">Apply</button>
+        </div>
+
+        <div class="summary" id="summary"></div>
+
+        <label>Guest Full Name</label>
         <input id="gname" placeholder="e.g. Aarav Mehta" />
-        <div class="total" id="totalBox"></div>
-        <button class="btn" onclick="reserve()">Request Direct Booking</button>
-        <div id="resOut"></div>
+        <label>Special Concierge Request</label>
+        <input id="greq" placeholder="e.g. Early check-in, Jain breakfast..." />
+
+        <button class="btn" onclick="bookStay()">Confirm Direct Reservation</button>
       </aside>
     </div>
   </main>
 
   <script>
     const rooms = [
-      { id: 1, name: 'Courtyard Heritage Room', rate: 6500, tags: ['King Bed', 'Breakfast Included', 'Courtyard View'] },
-      { id: 2, name: 'Maharaja Jharokha Suite', rate: 11200, tags: ['Private Balcony', 'Pool Access', 'Butler Service'] },
-      { id: 3, name: 'Royal Pool Villa', rate: 16800, tags: ['Private Plunge Pool', 'Airport Transfer', 'All Meals'] },
+      { id: 1, name: 'Courtyard Heritage Room', rate: 6500, size: '380 sq.ft', tags: ['Heritage View', 'Breakfast Included', 'King Bed'] },
+      { id: 2, name: 'Maharaja Jharokha Suite', rate: 11200, size: '620 sq.ft', tags: ['Balcony', 'Heritage View', 'Butler Service'] },
+      { id: 3, name: 'Royal Private Pool Villa', rate: 16800, size: '950 sq.ft', tags: ['Private Pool', 'All Meals', 'Balcony'] },
     ];
-    let selId = 1;
-    const today = new Date().toISOString().split('T')[0];
-    document.getElementById('cin').value = today;
+    const addons = [
+      { id: 'air', name: 'Airport Chauffeur Pickup', price: 1500 },
+      { id: 'din', name: 'Rooftop Candlelight Dinner', price: 3800 },
+      { id: 'fort', name: 'Private Amer Fort Guide', price: 2500 },
+      { id: 'spa', name: 'Royal Couple Spa Session', price: 5200 },
+    ];
+    let activeFilter = 'All';
+    let selRoomId = 1;
+    let selAddons = [];
+    let promoApplied = false;
+    let reservations = JSON.parse(localStorage.getItem('hrj_res') || '[]');
+
+    const d1 = new Date();
+    const d2 = new Date(Date.now() + 2 * 86400000);
+    document.getElementById('cin').value = d1.toISOString().split('T')[0];
+    document.getElementById('cout').value = d2.toISOString().split('T')[0];
+
+    function toggleAddon(id) {
+      if (selAddons.includes(id)) selAddons = selAddons.filter(x => x !== id);
+      else selAddons.push(id);
+      render();
+    }
+
+    function applyPromo() {
+      promoApplied = document.getElementById('pcode').value.trim().toUpperCase() === 'ROYAL10';
+      if (!promoApplied) alert('Try promo code ROYAL10 for 10% direct savings!');
+      render();
+    }
+
+    function getNights() {
+      const a = new Date(document.getElementById('cin').value);
+      const b = new Date(document.getElementById('cout').value);
+      const diff = Math.round((b - a) / 86400000);
+      return Math.max(1, isNaN(diff) ? 2 : diff);
+    }
 
     function calc() {
-      const r = rooms.find(x => x.id === selId);
-      const nights = Math.max(1, Number(document.getElementById('nights').value || 1));
-      document.getElementById('selRoom').textContent = `${r.name} · ₹${r.rate.toLocaleString('en-IN')}/night`;
-      document.getElementById('totalBox').innerHTML = `<span>${nights} Night${nights > 1 ? 's' : ''} Total</span><span style="font-size:22px;">₹${(r.rate * nights).toLocaleString('en-IN')}</span>`;
+      const r = rooms.find(x => x.id === selRoomId);
+      const nights = getNights();
+      const rcount = Math.max(1, Number(document.getElementById('rcount').value || 1));
+      const roomSub = r.rate * nights * rcount;
+      const addonSub = addons.filter(a => selAddons.includes(a.id)).reduce((s, a) => s + a.price, 0);
+      const disc = promoApplied ? Math.round(roomSub * 0.1) : 0;
+      const gstRate = r.rate > 7500 ? 18 : 12;
+      const gst = Math.round((roomSub - disc) * (gstRate / 100));
+      return { r, nights, rcount, roomSub, addonSub, disc, gstRate, gst, total: roomSub - disc + addonSub + gst };
+    }
+
+    function bookStay() {
+      const name = document.getElementById('gname').value.trim();
+      if (!name) return alert('Please enter your name.');
+      const c = calc();
+      const item = {
+        ref: 'HRJ-' + Math.floor(1000 + Math.random() * 9000),
+        name, room: c.r.name, nights: c.nights, rooms: c.rcount,
+        cin: document.getElementById('cin').value, cout: document.getElementById('cout').value,
+        req: document.getElementById('greq').value.trim() || 'None',
+        total: c.total, status: 'Confirmed'
+      };
+      reservations.unshift(item);
+      localStorage.setItem('hrj_res', JSON.stringify(reservations));
+      document.getElementById('myResPanel').style.display = 'block';
+      document.getElementById('gname').value = '';
+      render();
+      alert(`Direct Reservation ${item.ref} confirmed for ${name}!`);
+    }
+
+    function cancelRes(ref) {
+      const x = reservations.find(r => r.ref === ref);
+      if (x) x.status = 'Cancelled';
+      localStorage.setItem('hrj_res', JSON.stringify(reservations));
+      render();
+    }
+
+    function toggleRes() {
+      const p = document.getElementById('myResPanel');
+      p.style.display = p.style.display === 'none' ? 'block' : 'none';
     }
 
     function render() {
-      document.getElementById('rooms').innerHTML = rooms.map(r => `
-        <div class="room ${r.id === selId ? 'selected' : ''}" onclick="selId=${r.id};render()">
+      document.getElementById('resCount').textContent = reservations.filter(r => r.status === 'Confirmed').length;
+      document.getElementById('filters').innerHTML = ['All','Heritage View','Balcony','Private Pool','All Meals'].map(f =>
+        `<button class="pill ${activeFilter===f?'active':''}" onclick="activeFilter='${f}';render()">${f}</button>`
+      ).join('');
+
+      const list = activeFilter === 'All' ? rooms : rooms.filter(r => r.tags.includes(activeFilter));
+      document.getElementById('rooms').innerHTML = list.map(r => `
+        <div class="room ${r.id === selRoomId ? 'selected' : ''}" onclick="selRoomId=${r.id};render()">
           <div>
             <div style="font-size:18px;font-weight:800;">${r.name}</div>
-            <div class="tags">${r.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+            <div class="muted">${r.size} · Free Cancellation</div>
+            <div>${r.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
           </div>
           <div style="text-align:right;flex-shrink:0;">
             <div style="font-size:22px;font-weight:900;color:#78350f;">₹${r.rate.toLocaleString('en-IN')}</div>
-            <div style="font-size:12px;color:#6b7280;">per night</div>
+            <div class="muted">per night</div>
           </div>
-        </div>
-      `).join('');
-      calc();
-    }
+        </div>`).join('');
 
-    function reserve() {
-      const g = document.getElementById('gname').value.trim() || 'Guest';
-      const r = rooms.find(x => x.id === selId);
-      const n = Math.max(1, Number(document.getElementById('nights').value || 1));
-      document.getElementById('resOut').innerHTML = `<div class="ok"><strong>✓ Reservation Request Received (Demo)</strong><br/>${g} — ${r.name} for ${n} night(s). Total: ₹${(r.rate * n).toLocaleString('en-IN')}.</div>`;
+      document.getElementById('addons').innerHTML = addons.map(a => {
+        const on = selAddons.includes(a.id);
+        return `<div class="addon ${on?'active':''}" onclick="toggleAddon('${a.id}')">
+          <div><div style="font-weight:700;font-size:14px;">${a.name}</div><div class="muted">+₹${a.price.toLocaleString('en-IN')}</div></div>
+          <strong style="color:#b45309;">${on ? '✓' : '+'}</strong>
+        </div>`;
+      }).join('');
+
+      const c = calc();
+      document.getElementById('selRoom').textContent = `${c.r.name} · ${c.nights} Night(s) × ${c.rcount} Room(s)`;
+      document.getElementById('summary').innerHTML = `
+        <div class="s-line"><span>Room Charges</span><strong>₹${c.roomSub.toLocaleString('en-IN')}</strong></div>
+        ${c.disc ? `<div class="s-line" style="color:#15803d;"><span>Direct Promo (ROYAL10)</span><strong>−₹${c.disc.toLocaleString('en-IN')}</strong></div>` : ''}
+        ${c.addonSub ? `<div class="s-line"><span>Curated Experiences</span><strong>₹${c.addonSub.toLocaleString('en-IN')}</strong></div>` : ''}
+        <div class="s-line"><span>Hotel GST (${c.gstRate}%)</span><span>₹${c.gst.toLocaleString('en-IN')}</span></div>
+        <div class="s-line" style="border-top:1px solid #fcd34d;padding-top:8px;margin-top:6px;font-size:17px;color:#78350f;">
+          <strong>Grand Total</strong><strong>₹${c.total.toLocaleString('en-IN')}</strong>
+        </div>`;
+
+      document.getElementById('resList').innerHTML = reservations.map(r => `
+        <div style="background:#fff;border:1px solid #f3e8d2;border-radius:14px;padding:14px 16px;margin-bottom:10px;font-size:13px;">
+          <div style="display:flex;justify-content:space-between;"><strong>${r.ref} · ${r.name}</strong><strong style="color:${r.status==='Confirmed'?'#15803d':'#dc2626'}">${r.status}</strong></div>
+          <div class="muted" style="margin-top:3px;">${r.room} (${r.nights} nights, ${r.cin} → ${r.cout}) · Concierge: ${r.req}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+            <strong>₹${r.total.toLocaleString('en-IN')}</strong>
+            ${r.status==='Confirmed'?`<button class="btn-sm" style="padding:4px 10px;font-size:12px;" onclick="cancelRes('${r.ref}')">Cancel</button>`:''}
+          </div>
+        </div>`).join('');
     }
     render();
   </script>
