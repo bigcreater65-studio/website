@@ -12,6 +12,16 @@
   --color-muted: #475569;
   --color-light: #f1f5f9;
 
+  /* Brand color system — Dark Theme (Premium Redesign Phase 1) */
+  --color-bg-dark: #060814;
+  --color-bg-secondary-dark: #0A0D1C;
+  --color-card-dark: #10142A;
+  --color-ink-dark: #F4F6FB;
+  --color-muted-dark: #8891AC;
+  --color-border-dark: #1E2440;
+  --color-blue-dark: #3B6CFF;
+  --color-cyan-dark: #22D3EE;
+
   --font-heading: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
 }
