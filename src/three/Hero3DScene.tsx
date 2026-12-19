@@ -1,9 +1,11 @@
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, type MutableRefObject } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Sparkles, Line } from '@react-three/drei'
 import * as THREE from 'three'
 
 const NODE_COUNT = 14
+// Subtle push-in as the hero scrolls past; kept small so it reads as depth, not a jump cut.
+const SCROLL_Z_RANGE = 1.2
 
 function useNodePositions() {
   return useMemo(() => {
@@ -18,7 +20,7 @@ function useNodePositions() {
   }, [])
 }
 
-function Nodes() {
+function Nodes({ scrollProgress }: { scrollProgress?: MutableRefObject<number> }) {
   const positions = useNodePositions()
   const groupRef = useRef<THREE.Group>(null)
 
@@ -40,6 +42,8 @@ function Nodes() {
     if (groupRef.current) {
       groupRef.current.rotation.y += delta * 0.08
       groupRef.current.rotation.x = Math.sin(Date.now() * 0.00008) * 0.1
+      const progress = scrollProgress?.current ?? 0
+      groupRef.current.position.z = -progress * SCROLL_Z_RANGE
     }
   })
 
@@ -63,7 +67,7 @@ function Nodes() {
   )
 }
 
-export default function Hero3DScene() {
+export default function Hero3DScene({ scrollProgress }: { scrollProgress?: MutableRefObject<number> }) {
   return (
     <Canvas
       dpr={[1, 1.5]}
@@ -73,7 +77,7 @@ export default function Hero3DScene() {
       <ambientLight intensity={0.5} />
       <pointLight position={[5, 5, 5]} intensity={40} color="#3478f6" />
       <pointLight position={[-5, -3, -5]} intensity={20} color="#27d8e8" />
-      <Nodes />
+      <Nodes scrollProgress={scrollProgress} />
       <Sparkles count={50} scale={[8, 5, 4]} size={1.6} speed={0.25} opacity={0.35} color="#2563eb" />
     </Canvas>
   )

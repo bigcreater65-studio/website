@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useState, type MutableRefObject } from 'react'
 
 const Hero3DScene = lazy(() => import('./Hero3DScene'))
 
@@ -11,7 +11,7 @@ function StaticFallback() {
   )
 }
 
-export function Hero3D() {
+export function Hero3D({ scrollProgress }: { scrollProgress?: MutableRefObject<number> } = {}) {
   const [shouldRender3D, setShouldRender3D] = useState(false)
 
   useEffect(() => {
@@ -29,7 +29,7 @@ export function Hero3D() {
 
   return (
     <Suspense fallback={<StaticFallback />}>
-      <Hero3DScene />
+      <Hero3DScene scrollProgress={scrollProgress} />
     </Suspense>
   )
 }
