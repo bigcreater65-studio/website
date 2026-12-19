@@ -7,16 +7,20 @@ export function WhyChooseUs() {
   const ref = useScrollReveal<HTMLDivElement>()
 
   return (
-    <section className="section-light py-20 sm:py-28">
+    <section className="bg-[var(--color-bg-dark)] py-20 sm:py-28">
       <Container>
-        <SectionHeading light title="One digital partner. Multiple growth solutions." />
+        <SectionHeading dark title="One digital partner. Multiple growth solutions." />
         <div ref={ref} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {whyChooseUs.map((item) => (
-            <div key={item.title} data-reveal className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-6">
-              <CheckCircle2 className="h-6 w-6 flex-shrink-0 text-blue-600" aria-hidden="true" />
+            <div
+              key={item.title}
+              data-reveal
+              className="flex gap-4 rounded-2xl border border-[var(--color-border-dark)] bg-[var(--color-card-dark)] p-6"
+            >
+              <CheckCircle2 className="h-6 w-6 flex-shrink-0 text-[var(--color-cyan-dark)]" aria-hidden="true" />
               <div>
-                <h3 className="font-semibold text-[#0b1324]">{item.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{item.description}</p>
+                <h3 className="font-semibold text-[var(--color-ink-dark)]">{item.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-muted-dark)]">{item.description}</p>
               </div>
             </div>
           ))}

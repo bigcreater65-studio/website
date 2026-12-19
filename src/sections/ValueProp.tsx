@@ -24,20 +24,24 @@ export function ValueProp() {
   const ref = useScrollReveal<HTMLDivElement>()
 
   return (
-    <section className="bg-[var(--color-bg)] py-20 sm:py-28">
+    <section className="bg-[var(--color-bg-dark)] py-20 sm:py-28">
       <Container>
-        <SectionHeading title="Your business deserves more than just a digital presence." />
-        <p className="-mt-8 mb-12 max-w-2xl text-base text-[var(--color-muted)]">
+        <SectionHeading dark title="Your business deserves more than just a digital presence." />
+        <p className="-mt-8 mb-12 max-w-2xl text-base text-[var(--color-muted-dark)]">
           A website or a social account alone isn&rsquo;t a growth strategy. The right software and the right
           marketing approach can improve how your business operates, how customers find you, and how reliably
           you grow.
         </p>
         <div ref={ref} className="grid gap-6 sm:grid-cols-3">
           {points.map((p) => (
-            <div key={p.title} data-reveal className="glass-border rounded-2xl bg-[var(--color-card)] p-7">
-              <p.icon className="h-7 w-7 text-blue-600" aria-hidden="true" />
-              <h3 className="mt-5 text-lg font-semibold text-slate-900">{p.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)]">{p.description}</p>
+            <div
+              key={p.title}
+              data-reveal
+              className="rounded-2xl border border-[var(--color-border-dark)] bg-[var(--color-card-dark)] p-7"
+            >
+              <p.icon className="h-7 w-7 text-[var(--color-cyan-dark)]" aria-hidden="true" />
+              <h3 className="mt-5 text-lg font-semibold text-[var(--color-ink-dark)]">{p.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted-dark)]">{p.description}</p>
             </div>
           ))}
         </div>

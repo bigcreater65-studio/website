@@ -7,10 +7,10 @@ export function IndustriesSection() {
   const ref = useScrollReveal<HTMLDivElement>()
 
   return (
-    <section className="section-light py-20 sm:py-28">
+    <section className="bg-[var(--color-bg-secondary-dark)] py-20 sm:py-28">
       <Container>
         <SectionHeading
-          light
+          dark
           eyebrow="Industries"
           title="We help businesses across industries."
           description="Solutions we design and build for these industries — shaped around each one's real workflow, not a one-size-fits-all package."
@@ -19,10 +19,14 @@ export function IndustriesSection() {
           {industries.map((ind) => {
             const Icon = iconMap[ind.icon]
             return (
-              <div key={ind.title} data-reveal className="rounded-2xl border border-slate-200 bg-white p-6">
-                {Icon && <Icon className="h-6 w-6 text-blue-600" aria-hidden="true" />}
-                <h3 className="mt-4 text-base font-semibold text-[#0b1324]">{ind.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{ind.description}</p>
+              <div
+                key={ind.title}
+                data-reveal
+                className="rounded-2xl border border-[var(--color-border-dark)] bg-[var(--color-card-dark)] p-6"
+              >
+                {Icon && <Icon className="h-6 w-6 text-[var(--color-cyan-dark)]" aria-hidden="true" />}
+                <h3 className="mt-4 text-base font-semibold text-[var(--color-ink-dark)]">{ind.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted-dark)]">{ind.description}</p>
               </div>
             )
           })}
