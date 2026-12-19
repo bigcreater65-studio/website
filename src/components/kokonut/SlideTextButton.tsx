@@ -14,9 +14,10 @@ type SlideTextButtonProps = {
   onClick?: () => void
   href?: string
   className?: string
+  type?: 'button' | 'submit'
 }
 
-export function SlideTextButton({ hoverText, children, onClick, href, className }: SlideTextButtonProps) {
+export function SlideTextButton({ hoverText, children, onClick, href, className, type = 'button' }: SlideTextButtonProps) {
   const shouldReduceMotion = useReducedMotion()
 
   const content = (
@@ -48,14 +49,14 @@ export function SlideTextButton({ hoverText, children, onClick, href, className 
 
   if (href) {
     return (
-      <a href={href} onClick={onClick} className={classes}>
+      <a href={href} onClick={onClick} className={classes} data-slide-text-button="true">
         {content}
       </a>
     )
   }
 
   return (
-    <button type="button" onClick={onClick} className={classes}>
+    <button type={type} onClick={onClick} className={classes} data-slide-text-button="true">
       {content}
     </button>
   )

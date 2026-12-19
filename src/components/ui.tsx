@@ -68,6 +68,7 @@ export function Button({
           hoverText={hoverText ?? (typeof children === 'string' ? children : 'Learn more')}
           onClick={onClick}
           href={href ?? to}
+          type={type}
           className={cn(buttonStylesDark.primary, className)}
         >
           {children}

@@ -39,10 +39,26 @@ describe('ui primitives with dark prop', () => {
   it('Button dark primary renders via SlideTextButton', () => {
     const { getByRole } = render(
       <MemoryRouter>
-        <Button dark>Click</Button>
+        <Button dark hoverText="Go">Click</Button>
       </MemoryRouter>
     )
-    expect(getByRole('button').className).toMatch(/dark/i)
+    const button = getByRole('button')
+    // data-slide-text-button is a marker only SlideTextButton's root renders;
+    // a plain dark <button> with dark classes would not have it.
+    expect(button).toHaveAttribute('data-slide-text-button', 'true')
+    // The hover-text span is unique to SlideTextButton's output structure.
+    expect(button.textContent).toContain('Go')
+  })
+
+  it('Button dark primary threads type to SlideTextButton', () => {
+    const { getByRole } = render(
+      <MemoryRouter>
+        <Button dark type="submit">
+          Click
+        </Button>
+      </MemoryRouter>
+    )
+    expect(getByRole('button')).toHaveAttribute('type', 'submit')
   })
 
   it('Card dark renders dark token classes', () => {
