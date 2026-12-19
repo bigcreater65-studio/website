@@ -11,9 +11,9 @@ export function FaqSection({
   title?: string
 }) {
   return (
-    <section className="bg-[var(--color-bg)] py-20 sm:py-28">
+    <section className="bg-[var(--color-bg-dark)] py-20 sm:py-28">
       <Container className="max-w-3xl">
-        <SectionHeading eyebrow={eyebrow} title={title} align="left" />
+        <SectionHeading dark eyebrow={eyebrow} title={title} align="left" />
         <Accordion items={faqs} />
       </Container>
     </section>
